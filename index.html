@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Net / Work Knotted Camera</title>
+<title>Net / Work (hanging, camera)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@600;700&family=Nunito:wght@400;600;700;800&family=Gaegu:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
@@ -123,11 +123,6 @@ button:focus-visible,input:focus-visible{outline:2.5px dashed var(--blue);outlin
 @media (prefers-reduced-motion:reduce){.bob.shake{animation:none}}
 .choice.tight small{color:var(--red)}
 .stage{padding:10px;overflow:hidden}
-.frame{position:relative}
-#hand{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#vid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.cambar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
-.cam-note{font-family:var(--f-hand);font-size:21px;margin:0;text-align:center;max-width:36ch}
 canvas{width:100%;height:auto;display:block;touch-action:none;border-radius:12px}
 .focus{display:grid;gap:12px;justify-items:center;text-align:center}
 .who{font-family:var(--f-hand);font-weight:700;font-size:58px;line-height:.9;margin:0;color:var(--blue)}
@@ -154,34 +149,143 @@ body{padding-block:16px 20px}
 .wrap{gap:12px;max-width:1440px}
 h1{font-size:clamp(34px,4.4vw,52px)}
 .deco{width:42px;height:39px}
-.mend{max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(260px,340px);gap:22px;align-items:center}
+.mend{max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(250px,300px);gap:20px;align-items:center}
 .mend .topline{flex-direction:column;align-self:start;justify-content:flex-start}
 .mend .spool{flex-direction:column;padding:12px 12px 10px;border-radius:22px;gap:4px;font-size:15px;text-align:center}
 .mend .spool svg{width:64px;height:64px;overflow:visible}
 #timeTxt{font-family:var(--f-hand);font-weight:700;font-size:21px;line-height:1;color:var(--ink)}
-.mend .stage{width:100%;max-width:calc((100vh - 125px) * 1.45);justify-self:center}
+.mend .stage-col{display:grid;gap:10px;min-width:0;width:100%;max-width:calc((100vh - 125px) * 1.45);justify-self:center}
+.mend .stage{width:100%;box-sizing:border-box}
+#openLede{max-width:none;margin:0;font-size:24px;line-height:1.15} /* the intro sits above the first question, so the net can be bigger */
 .side-col{display:grid;gap:14px;align-content:center}
 .side-col .focus{justify-items:start;text-align:left}
 .side-col .choices{justify-content:flex-start}
 .side-col .after-top{justify-content:flex-start}
-.side-col{align-self:stretch;display:flex;flex-direction:column;gap:14px}
-.side-col>:first-child{margin-top:auto}
-/* camera controls sit at the bottom of the right-hand column, level with the bottom of the net, on every screen */
-.side-col .cambar{margin-top:auto;flex-direction:column;align-items:flex-start;gap:6px}
-.side-col .cambar .cam-note{text-align:left}
-.side-col .cambar .cam-note:empty{display:none}
-.side-col .cambar .cam-note:empty{display:none}
-.cambar .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.side-col .cambar{justify-content:flex-start}
 .side-col .cam-note{text-align:left}
 .side-col .status{max-width:none}
 @media (max-width:980px){.mend{grid-template-columns:minmax(0,1fr)}.mend .topline{flex-direction:row;justify-content:flex-end}.mend .spool{flex-direction:row}.side-col .focus,.side-col .choices,.side-col .after-top,.side-col .cambar{justify-items:center;justify-content:center;text-align:center}}
 @media (prefers-reduced-motion:reduce){.btn:hover,.choice:hover{transform:none!important}}
+/* weaving your own net */
+.addform{display:flex;gap:10px;width:100%;align-items:flex-end}
+.addform input,#cutTxt{flex:1;min-width:0;font-family:var(--f-hand);font-size:27px;line-height:1.15;color:var(--blue);border:0;background:transparent;padding:4px 2px 8px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='4'%3E%3Cpath d='M0 2q12 -1.1 24 0t24 0' fill='none' stroke='%2333313b' stroke-width='1.1'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:bottom left}
+.addform input::placeholder,#cutTxt::placeholder{color:#a9a4b0}
+#cutTxt{width:100%;box-sizing:border-box;resize:vertical;font-size:23px;background-image:none;border:1.3px dashed var(--ink-soft);border-radius:var(--r-sketch);padding:8px 12px}
+.status.long{font-size:23px}
+.choice.feelc{min-width:0;padding:6px 14px;background:var(--cream)}
+.choice.feelc b{font-family:var(--f-hand);font-weight:700;font-size:21px}
+.side-col .row{justify-content:flex-start}
+.addcard{width:100%;box-sizing:border-box;text-align:left}
+.full-list{display:grid;gap:2px;width:100%}
+.mend-h{margin:0;font-family:var(--f-hand);font-weight:700;font-size:26px;color:var(--red)}
+.mend-list{list-style:none;margin:0;padding:10px 0 0;display:grid;gap:18px;width:100%}
+.mitem{position:relative;padding:6px 32px 8px 11px;background:var(--cream);border-radius:var(--r-sketch);display:grid;gap:2px}
+.mitem::before{content:"";position:absolute;inset:0;border:1.2px solid var(--ink);border-radius:inherit;filter:url(#wobble);pointer-events:none}
+.mtop{display:flex;align-items:baseline;gap:10px}
+.mtoggle{border:0;background:none;padding:0 2px;cursor:pointer;line-height:0;align-self:center}
+.mitem.collapsed>:not(.mtop):not(.marrows){display:none}
+.mitem.collapsed .mtop{flex-wrap:wrap;row-gap:0}
+.mitem.collapsed .mstate{order:3;flex-basis:100%}
+.marrows{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:grid;gap:6px}
+.marrow{border:0;background:none;padding:0;width:24px;height:24px;cursor:pointer;line-height:0}
+.marrow:hover{transform:translateY(-1px)}
+.marrow:focus-visible{outline:2.5px dashed var(--blue);outline-offset:2px;border-radius:50%}
+.mname{font-family:var(--f-hand);font-weight:700;font-size:24px;color:var(--blue)}
+.mtag{font-family:var(--f-hand);font-size:17px;color:var(--ink-soft)}
+.mmove{margin-left:auto;display:flex;gap:8px}
+.mmove .linkish{font-size:17px}
+.mtext{resize:none;overflow:hidden;font-family:var(--f-hand);font-size:20px;line-height:1.15;color:var(--ink);border:0;background:transparent;width:100%;box-sizing:border-box;padding:2px 0 4px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='4'%3E%3Cpath d='M0 2q12 -1.1 24 0t24 0' fill='none' stroke='%2333313b' stroke-opacity='.4' stroke-width='1.1'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:bottom left}
+.mfeel{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;font-family:var(--f-hand);font-size:16px;color:var(--ink-soft);white-space:nowrap}
+.mlabel{margin:2px 0 0;font-family:var(--f-hand);font-size:16px;line-height:1.1;color:var(--ink-soft)}
+.mend-sub{margin:-4px 0 0;font-family:var(--f-hand);font-size:17px;line-height:1.15;color:var(--ink-soft)}
+.mfeel select{font-family:var(--f-hand);font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--ink-soft);border-radius:8px;padding:0 4px}
+.mfeel label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.mitem.done .mtext{text-decoration:line-through;opacity:.55}
+.mtop .micon{width:24px;height:24px;flex:none;margin-left:-2px}
+.mstate{font-family:var(--f-hand);font-size:17px;color:var(--ink-soft)}
+.mact{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.mact button{font-family:var(--f-hand);font-size:15px;line-height:1.1;border:1px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);padding:1px 7px 2px;cursor:pointer;white-space:nowrap}
+.mact button[data-tip]{position:relative}
+.mact button[data-tip]:hover::after,.mact button[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:200px;white-space:normal;
+  font-family:var(--f-hand);font-size:16px;font-weight:400;line-height:1.15;text-align:left;color:var(--ink);background:#fff;border:1.2px solid var(--ink);border-radius:12px;padding:6px 9px;z-index:5;pointer-events:none;box-shadow:2px 2px 0 rgba(51,49,59,.15)}
+.mact button[data-tip]:first-child:hover::after,.mact button[data-tip]:first-child:focus-visible::after{left:0;transform:none}
+.mact button.primary{background:var(--blue-soft);font-weight:700}
+.mact button.tape{background:var(--pink-soft)}
+.mact .why{flex-basis:100%;font-family:var(--f-hand);font-size:16px;color:var(--ink-soft);margin:0}
+.mitem.frayed::before{filter:url(#wobble-strong)}
+.mitem.frayed .mname{letter-spacing:.09em;display:inline-block;transform:rotate(-2deg)}
+.mitem.drift{opacity:.72}
+.mitem.drift::before{border-style:dashed}
+.mitem::after{content:"";position:absolute;left:50%;top:-9px;width:66px;height:15px;transform:translateX(-50%) rotate(-4deg);border:1px solid var(--ink);background:#2a6fd6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='15'%3E%3Cpath d='M7 10.5c-3-2-4.6-3.4-4.4-5 .2-1.4 2-2 3.2-.8L7 5.6l1.2-.9c1.2-1.2 3-.6 3.2.8.2 1.6-1.4 3-4.4 5z' fill='%23ffc2d6'/%3E%3C/svg%3E") repeat-x}
+.mitem:nth-child(even)::after{transform:translateX(-30%) rotate(3deg)}
+.mitem.letgo::after{display:none}
+.mitem.letgo{background:#ece8ef;clip-path:polygon(0 7px,8% 0,16% 6px,25% 1px,33% 7px,42% 0,50% 6px,58% 1px,67% 7px,75% 0,83% 6px,92% 1px,100% 6px,100% 100%,0 100%)}
+.mitem.letgo .mname,.mitem.letgo .mtext,.mitem.reach .mname{color:var(--ink-soft)}
+.note-dlg{border:0;padding:0;background:transparent;width:min(560px,92vw);max-width:none;overflow:visible}
+.note-dlg::backdrop{background:rgba(51,49,59,.35)}
+.note-card{position:relative;background:var(--cream);border-radius:var(--r-sketch)}
+.note-body{padding:22px 22px 18px;display:grid;gap:14px;max-height:84vh;overflow:auto;box-sizing:border-box}
+.note-card::before{content:"";position:absolute;inset:0;border:1.4px solid var(--ink);border-radius:inherit;filter:url(#wobble);pointer-events:none}
+.note-h{margin:0;font-family:var(--f-hand);font-weight:700;font-size:34px;line-height:1;color:var(--blue)}
+.note-x{position:absolute;top:10px;right:12px;font-family:var(--f-hand);font-size:26px;line-height:1;border:0;background:none;color:var(--ink-soft);cursor:pointer}
+.note-sec{display:grid;gap:8px}
+.note-sub{margin:0;font-family:var(--f-hand);font-weight:700;font-size:22px;color:var(--red)}
+.note-card label{display:grid;gap:2px;font-family:var(--f-hand);font-size:18px;color:var(--ink-soft)}
+.note-card input,.note-card textarea,.note-card select{font-family:var(--f-hand);font-size:20px;color:var(--ink);background:#fff;border:1px solid var(--ink-soft);border-radius:10px;padding:3px 8px;box-sizing:border-box;width:100%;resize:vertical}
+.note-row{display:flex;gap:8px;flex-wrap:wrap}
+.note-row>*{flex:1 1 120px;width:auto}
+.note-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.note-list li{font-family:var(--f-hand);font-size:19px;line-height:1.2;color:var(--ink);background:#fff;border-radius:10px;padding:6px 10px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline}
+.note-date{color:var(--blue);font-weight:700;white-space:nowrap}
+.note-empty{margin:0;font-family:var(--f-hand);font-size:18px;color:var(--ink-soft)}
+.note-btn{font-family:var(--f-hand);font-size:18px;line-height:1.2;border:1px solid var(--ink);border-radius:999px;background:var(--blue-soft);color:var(--ink);padding:2px 14px 3px;cursor:pointer;justify-self:start}
+.note-hint{margin:0;font-family:var(--f-hand);font-size:16px;color:var(--ink-soft)}
+.note-done{margin:0;font-family:var(--f-hand);font-size:18px;color:var(--green)}
+.tie-count{margin:0;font-family:var(--f-hand);font-size:22px;color:var(--blue)}
+.mend{align-items:start} /* the bobbin's top lines up with the top of the net */
+.frame{position:relative}
+#hand{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mend .topline{align-self:stretch}
+.camleft{margin-top:auto;width:150px;display:grid;gap:8px}
+.camwin{border-radius:12px;overflow:hidden;border:1.5px solid var(--ink);background:#5b5662}
+.camwin video{display:block;width:100%;height:auto;transform:scaleX(-1)}
+.camwin.min{height:0;border:0} /* out of view, but still running for hand tracking */
+.camleft .cambar{flex-direction:column;align-items:stretch;gap:6px}
+.camleft .btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill-btn{font-family:var(--f-hand);font-size:16px;line-height:1.2;border:1px solid var(--ink);border-radius:999px;background:var(--cream);color:var(--ink);padding:1px 10px 2px;cursor:pointer}
+.pill-btn:hover{background:var(--paper)}
+.camleft .btn{font-size:13px;padding:8px 10px;text-align:left}
+.camleft #camBtn small{font-size:15px}
+.camleft .cam-note{font-size:16px;text-align:left;max-width:none}
+.camleft .cam-note:empty{display:none}
+.camleft .linkish{font-size:17px;text-align:left}
+.cambar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.cam-note{font-family:var(--f-hand);font-size:21px;margin:0;text-align:center;max-width:36ch}
+.side-col{align-self:stretch;display:flex;flex-direction:column;gap:14px}
+.side-col>:first-child{margin-top:auto}
+.side-col .cambar{margin-top:auto;flex-direction:column;align-items:flex-start;gap:6px}
+.side-col .cambar .cam-note{text-align:left}
+.side-col .cambar .cam-note:empty{display:none}
+.cambar .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.mend.final .side-col>:first-child{margin-top:0}
+.mend.final{align-items:start}
+.mend.final .side-col{align-content:start}
+.full-row{display:flex;align-items:baseline;gap:14px}
+.full-row span{font-family:var(--f-hand);font-weight:700;font-size:26px;color:var(--blue);min-width:6ch}
+.addcard .addform input{font-size:23px}
+.addcard .addform input::placeholder{font-size:20px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
     <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="4"/>
     <feDisplacementMap in="SourceGraphic" scale="3"/>
+  </filter>
+  <filter id="wobble-strong" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="9"/>
+    <feDisplacementMap in="SourceGraphic" scale="5"/>
   </filter>
   <filter id="wobble-heart" x="-10%" y="-10%" width="120%" height="120%">
     <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7"/>
@@ -200,56 +304,50 @@ h1{font-size:clamp(34px,4.4vw,52px)}
     </svg></div>
   </header>
 
-  <!-- ============ INTAKE ============ -->
-  <section id="intake" class="intake">
-    <div class="lede-group">
-      <p class="lede">“Network” is made of two words: <em>net</em> and <em>work</em>. Most apps only show us the net: the 500+ connections and the follower counts. This one is about the work.</p>
-      <p class="lede">Before we start working, let's reflect on the people who hold your life together.</p>
-      <p class="lede">Choose up to five of the most important people in your life today.</p>
-    </div>
-    <div class="prompt sketch free">
-      <label for="f0">Already know who? Write them here.</label>
-      <div class="free-grid">
-        <input type="text" id="f0" autocomplete="off" aria-label="Person 1"><input type="text" id="f1" autocomplete="off" aria-label="Person 2"><input type="text" id="f2" autocomplete="off" aria-label="Person 3"><input type="text" id="f3" autocomplete="off" aria-label="Person 4"><input type="text" id="f4" autocomplete="off" aria-label="Person 5">
-      </div>
-      <p class="over" id="ofree" hidden>That's more than five people. Who matters more?</p>
-    </div>
-    <div class="support prompt sketch free" id="support" hidden>
-      <p class="support-q">What kind of support does each person give you?<span>optional</span></p>
-      <div id="supportList" class="lede-group"></div>
-    </div>
-    <details class="help" id="help">
-      <summary class="or"><span>Need help? Try these prompts.</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <div class="help-body">
-        <div class="chips" id="chips"><span class="chips-label">Think about your</span></div>
-        <div class="prompts" id="prompts"></div>
-      </div>
-    </details>
-    <div class="row">
-      <button class="btn" id="begin" disabled>See my network</button>
-      <button class="btn ghost" id="example">Use example people</button>
-    </div>
-  </section>
+  <section id="intake" class="intake" hidden></section>
 
   <!-- ============ MENDING ============ -->
   <section class="mend" id="mend" hidden>
     <div class="topline">
       <div class="queue" id="queue" aria-label="Who is waiting"></div>
-      <div class="spool" id="spool" title="Your time and energy, as twine">
+      <div class="spool" id="spool" title="Your energy, as twine">
         <svg viewBox="0 0 88 88" aria-hidden="true" id="bobbin"></svg>
         <span id="timeTxt">—</span>
       </div>
+      <div class="camleft"><div class="camwin" id="camWin" hidden><video id="vid" playsinline muted aria-hidden="true"></video></div>
+      <div class="cambar"><p class="cam-note" id="camNote"></p><div class="btns"><button class="pill-btn" type="button" id="camHide" hidden>hide camera</button><button class="btn ghost" id="camBtn"><span>Weave with your hands</span><small>(uses your webcam)</small></button><button class="pill-btn" type="button" id="practiceBtn" hidden>practice again</button><button class="pill-btn" type="button" id="skipPractice" hidden>skip practice</button></div></div>
+      </div>
     </div>
-    <div class="stage sketch"><div class="frame"><canvas id="cv" width="1280" height="880" aria-label="A knotted net, close up on one person's knot"></canvas><canvas id="hand" width="1280" height="880" aria-hidden="true"></canvas><video id="vid" playsinline muted aria-hidden="true"></video></div></div>
+    <div class="stage-col">
+    <div class="stage sketch"><div class="frame"><canvas id="cv" width="1280" height="880" aria-label="A knotted net, close up on one person's knot"></canvas><canvas id="hand" width="1280" height="880" aria-hidden="true"></canvas></div></div>
+    </div>
     <div class="legend" id="legend" hidden></div>
 
     <div class="side-col">
+    <p class="lede" id="openLede">It's easy to forget that “network” is made up of two words: <em>net</em> and <em>work</em>. This net is about the work.</p>
     <p class="zone-note" id="zoneNote" hidden>The four corners of the net are kinds of support: <span style="color:#e2709a">emotional</span>, <span style="color:#c98b12">practical</span>, <span style="color:#3f84d8">advice</span> and <span style="color:#3f9a5c">feedback</span>. Each person sits in the corner of the support they give you most.</p>
     <div class="focus" id="focus">
       <h2 class="who" id="who"></h2>
       <p class="why" id="why"></p>
       <p class="status" id="status" aria-live="polite"></p>
       <p class="hint" id="hint" hidden></p>
+
+      <div id="add" class="focus" hidden>
+        <form id="addForm" class="prompt sketch addcard" autocomplete="off">
+          <label for="addIn" id="addQ"></label>
+          <div class="addform"><input id="addIn" type="text" maxlength="160" placeholder="a name, or a few words"><button class="btn" type="submit">Add</button></div>
+        </form>
+        <div class="row"><button class="linkish" id="otherQ" type="button">Ask me something else</button><button class="linkish" id="exampleBtn" type="button">Use an example person</button></div>
+        <button class="btn ghost" id="enoughBtn" type="button" hidden>That's everyone</button>
+      </div>
+      <div id="placeBar" class="focus" hidden><button class="linkish" id="redo" type="button">Change the person</button></div>
+      <div id="mendBar" class="focus" hidden><p class="tie-count" id="tieCount"></p><button class="btn" id="mendDone" type="button">Done</button></div>
+      <div id="tieBar" class="row" hidden><button class="btn" id="tiedBtn" type="button" disabled>Done tying</button></div>
+      <div id="feel" class="focus" hidden><div class="choices" id="feels"></div></div>
+      <div id="full" class="focus" hidden>
+        <div id="fullList" class="full-list"></div>
+        <button class="btn" id="startMend" type="button">Finish my net</button>
+      </div>
 
       <div id="mood" class="focus" hidden>
         <div class="choices" id="moods"></div>
@@ -263,20 +361,22 @@ h1{font-size:clamp(34px,4.4vw,52px)}
         <button class="linkish" id="skip">Not now, come back later</button>
       </div>
 
+      <div id="cutNote" class="focus" hidden><textarea id="cutTxt" rows="3" placeholder="Anything you want to say to them first? This stays with you."></textarea></div>
       <div id="confirm" class="row" hidden>
-        <button class="btn" id="lgYes">Let go</button>
+        <button class="btn" id="lgYes">Start cutting</button>
         <button class="btn ghost" id="lgNo">Keep them</button>
       </div>
 
 
       <div id="end" class="focus" hidden>
-        <div class="row" style="justify-content:center">
-          <button class="btn" id="reset">Start over</button>
-        </div>
+        <p class="mend-h">your mending list</p>
+        <p class="mend-sub">Your relationship to-dos: one next step for each person.</p>
+        <ol id="mendList" class="mend-list"></ol>
+        <dialog id="noteDlg" class="note-dlg" aria-label="Notes"></dialog>
+        <div class="row"><button class="btn ghost" id="addMore" type="button">Add someone</button><button class="btn ghost" id="saveList" type="button">Save my list</button><button class="btn" id="reset" type="button">Start over</button></div>
       </div>
     </div>
     <div id="after" class="after-top" hidden><button class="btn" id="next">Next</button></div>
-    <div class="cambar"><p class="cam-note" id="camNote"></p><div class="btns"><button class="btn ghost" id="camBtn"><span>Tie with your hands on camera</span><small>(uses your webcam)</small></button><button class="btn ghost" id="practiceBtn" hidden>Practice again</button><button class="linkish" id="skipPractice" hidden>Skip practice</button></div></div>
     </div>
   </section>
 </div>
@@ -286,55 +386,20 @@ h1{font-size:clamp(34px,4.4vw,52px)}
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-/* ================= INTAKE ================= */
+/* ================= PROMPTS ================= */
 const PROMPTS=[
-  {q:'Who do you spend the most time with?',why:'most time together'},
-  {q:'Who’s an unexpected connection you’ve come to cherish?',why:'unexpected connection'},
-  {q:'Who had the biggest influence on who you are?',why:'shaped who you are'},
   {q:'Who do you call when something goes wrong?',why:'your first call'},
-  {q:"Who’s your oldest friend?",why:'oldest friend'},
+  {q:'Who do you spend the most time with?',why:'most time together'},
+  {q:'Who\u0027s an unexpected connection you\u0027ve come to cherish?',why:'unexpected connection'},
+  {q:'Who had the biggest influence on who you are?',why:'shaped who you are'},
+  {q:'Who\u0027s your oldest friend?',why:'oldest friend'},
   {q:'Who do you wish you talked to more?',why:'wish you talked more'},
 ];
-const SUGGEST=['family members','friends','romantic partners','co-workers','classmates','teachers','mentors','neighbors','roommates'];
-const EXAMPLE=['Sam','Riley','Mom','Alex','Jordan','Mom'];
 const MAX=5;
-let lastFocus=null;
-$('prompts').innerHTML=PROMPTS.map((p,i)=>`<div class="prompt sketch"><label for="p${i}">${p.q}</label><input type="text" id="p${i}" autocomplete="off" ><p class="over" id="o${i}" hidden>That would be a sixth person. Five is the limit. Who matters more?</p></div>`).join('');
-SUGGEST.forEach(s=>{const b=document.createElement('span');b.className='chip';b.textContent=s;$('chips').appendChild(b)});
-PROMPTS.forEach((_,i)=>{const el=$('p'+i);el.addEventListener('focus',()=>lastFocus=el);el.addEventListener('input',refreshIntake)});
-const FREE=[0,1,2,3,4].map(i=>$('f'+i));
-FREE.forEach(el=>el.addEventListener('input',refreshIntake));
-function gather(){
-  const map=new Map(),over=[];let freeOver=false;
-  FREE.forEach(el=>{const v=el.value.trim();if(!v)return;const k=v.toLowerCase();
-    if(map.has(k))return;if(map.size<MAX)map.set(k,{name:v,why:['important to you']});else freeOver=true});
-  PROMPTS.forEach((p,i)=>{const v=$('p'+i).value.trim();if(!v)return;const k=v.toLowerCase();
-    if(map.has(k))map.get(k).why.push(p.why);
-    else if(map.size<MAX)map.set(k,{name:v,why:[p.why]});
-    else over.push(i)});
-  const people=[...map.values()].map(p=>p.why.length>1?{...p,why:p.why.filter(w=>w!=='important to you')}:p);
-  return {people,over,freeOver};
-}
 const SUP=[{k:'emotional',c:'#f28fb0'},{k:'practical',c:'#f2b84b'},{k:'advice',c:'#5b9be6'},{k:'feedback',c:'#5fb87a'}];
 const SUPC=Object.fromEntries(SUP.map(x=>[x.k,x.c]));
-const supportSel=new Map(); // lower-case name -> Set of support types
-const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function renderSupport(people){
-  $('support').hidden=!people.length;
-  // the support card follows wherever the names came from: under the free box, or under the prompts
-  {const sup=$('support'),freeCard=$('f0').closest('.prompt'),anchor=FREE.some(el=>el.value.trim())?freeCard:$('help');
-    if(anchor.nextElementSibling!==sup)anchor.after(sup)}
-  $('supportList').innerHTML=people.map(p=>{const key=p.name.toLowerCase(),sel=supportSel.get(key)||new Set();
-    return `<div class="sup-row"><span class="sup-name">${escH(p.name)}</span>`+SUP.map(x=>`<button type="button" class="sup" data-key="${escH(key)}" data-k="${x.k}" aria-pressed="${sel.has(x.k)}"><i style="${sel.has(x.k)?'background:'+x.c:''}"></i>${x.k}</button>`).join('')+'</div>'}).join('');
-  $('supportList').querySelectorAll('.sup').forEach(b=>b.addEventListener('click',()=>{
-    const key=b.dataset.key,set=supportSel.get(key)||new Set();set.has(b.dataset.k)?set.delete(b.dataset.k):set.add(b.dataset.k);supportSel.set(key,set);renderSupport(gather().people)}));
-}
-function refreshIntake(){const {people,over,freeOver}=gather();PROMPTS.forEach((_,i)=>$('o'+i).hidden=!over.includes(i));$('ofree').hidden=!freeOver;$('begin').disabled=!people.length;renderSupport(people)}
-$('example').addEventListener('click',()=>{$('help').open=true;EXAMPLE.forEach((n,i)=>$('p'+i).value=n);
-  for(const [n,t] of [['sam',['emotional']],['riley',['feedback']],['mom',['emotional','practical']],['alex',['advice']],['jordan',['emotional','practical']]])supportSel.set(n,new Set(t));
-  refreshIntake()});
-$('begin').addEventListener('click',()=>start(gather().people));
-refreshIntake();
+const supportSel=new Map();
+const NL=String.fromCharCode(10,10);
 
 /* ================= NET ================= */
 const cv=$('cv'),cx=cv.getContext('2d');
@@ -343,7 +408,7 @@ const NET={x0:70,x1:570,y0:84,y1:404},SP=56,ZOOM=2.4,REACH=17;
 const OVERVIEW={x:320,y:236,z:1};
 const TWINE=[480,640,800]; // centimetres of twine; you're handed one at random
 const CORD_CM=40,LETGO_CM=60;
-const HRS=cm=>{const h=Math.round(cm/CORD_CM*10)/10;return h+(h===1?' hour':' hours')}; // a careful cord is about 40 cm; letting someone go gives some twine back
+const HRS=cm=>{const h=Math.round(cm/CORD_CM*10)/10;return h+(h===1?' yard':' yards')}; // a careful cord takes about a yard of twine // a careful cord is about 40 cm; letting someone go gives some twine back
 /* not everyone's hands are equally steady: shakier hands wobble the cord (which costs more twine)
    and make the knots harder to hit */
 const STEADY=[{name:'',amp:0,reach:1},{name:'a little unsteady',amp:2.4,reach:.85},{name:'unsteady',amp:4.4,reach:.72}];
@@ -417,14 +482,14 @@ function introStep(){
   const t=now()-intro.t;
   if(t>=INTRO.snap&&!intro.snapped){intro.snapped=true;people.forEach(p=>p.state='open')}
   if(t>=INTRO.end){intro=null;
-    showOverview(`It's the end of the year, and your net has frayed in different places. Before the new year begins, take some time for mending. You have limited twine and a whole net of relationships to work on.`);
+    showOverview(`Your net has frayed in different places. Before the new year begins, take some time for mending. You have limited twine and a whole net of relationships to work on.`);
     $('after').hidden=true;askMood()}
 }
 /* mood check-in: how you're feeling changes how much time and energy (twine) you have this year */
 const MOODS=[
-  {k:'rested',face:'M14 24 q6 6 12 0',eyes:'open',hrs:4,say:'You feel rested'},
-  {k:'okay',face:'M14 25 h12',eyes:'open',hrs:0,say:'You feel okay'},
-  {k:'exhausted',face:'M14 27 q6 -5 12 0',eyes:'closed',hrs:-5,say:'You feel exhausted'}];
+  {k:'rested',face:'M14 24 q6 6 12 0',eyes:'open',hrs:6,say:'You feel rested, and it\u0027s a good time to show up for your network'},
+  {k:'okay',face:'M14 25 h12',eyes:'open',hrs:0,say:'You feel okay, and it\u0027s a good time to lean on your network'},
+  {k:'exhausted',face:'M14 27 q6 -5 12 0',eyes:'closed',hrs:-6,say:'You feel exhausted, and it\u0027s a good time to lean on your network'}];
 function faceSvg(m){const eyes=m.eyes==='open'?'<circle cx="15" cy="16" r="1.8" fill="#33313b"/><circle cx="25" cy="16" r="1.8" fill="#33313b"/>':'<path d="M12.5 16 q2.5 2 5 0 M22.5 16 q2.5 2 5 0" stroke="#33313b" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
   return `<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#fdf0c8" stroke="#33313b" stroke-width="1.4" filter="url(#wobble)"/>${eyes}<path d="${m.face}" stroke="#33313b" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`}
 function askMood(){
@@ -433,14 +498,14 @@ function askMood(){
   $('moods').innerHTML=MOODS.map((m,i)=>`<button class="choice mood" data-i="${i}">${faceSvg(m)}<b>${m.k}</b></button>`).join('');
   $('moods').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     const m=MOODS[+b.dataset.i];twine=twine0=CORD_CM*(12+m.hrs);updateTop();$('mood').hidden=true;
-    const change=m.hrs>0?`, so you have ${m.hrs} extra hours`:m.hrs<0?`, so you have ${-m.hrs} fewer hours`:'';
-    showOverview(`It's the end of the year, and your net has frayed in different places. Before the new year begins, take some time for mending. You have limited twine and a whole net of relationships to work on.`+String.fromCharCode(10,10)+`${m.say}${change}: ${HRS(twine)} of twine this year.`);
+    const change=m.hrs>0?`, so you have ${m.hrs} extra yards`:m.hrs<0?`, so you have ${-m.hrs} fewer yards`:'';
+    showOverview(`Your net has frayed in different places. Before the new year begins, take some time for mending. You have limited twine and a whole net of relationships to work on.`+NL+`${m.say}${change}: ${HRS(twine)} of twine.`);
     $('after').hidden=false;$('next').textContent='Start mending'}));
 }
 function showOverview(msg){
   cur=null;target={...OVERVIEW};
   $('who').textContent='';$('who').hidden=true;$('why').hidden=true;$('choose').hidden=true;$('confirm').hidden=true;
-  $('zoneNote').hidden=ended||!people.some(p=>p.support.length); // not on the final review
+  $('zoneNote').hidden=true; // the corners are labelled on the net itself
   say(msg);updateTop();
 }
 function updateTop(){
@@ -468,14 +533,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function nextPerson(){
   running=true;lastTick=now();
   if(cur&&cur.state==='open'&&!cur.parked)queue.push(cur); // shouldn't happen, but never lose anyone
-  if(!queue.length){finishAll(`Everyone has had a turn, with ${twine} cm of twine left. This is your net.`);return}
+  if(!queue.length){finishAll('');return}
   cur=queue.shift();cur.parked=false;cur.reached=true;action=null;
   if(cur.state!=='open'){nextPerson();return}
   target={x:cur.cell.x,y:cur.cell.y+8,z:ZOOM};
   $('who').hidden=false;$('why').hidden=true;$('who').textContent=cur.name;$('why').textContent=cur.why.join(' · ')+(cur.support.length?' · gives you '+cur.support.join(', '):'');
   $('choose').hidden=false;$('after').hidden=true;$('confirm').hidden=true;$('zoneNote').hidden=true;
   action={a:'weave',n:cur.cell.nb.length,t:null};cur.partial='weave';cur.partialN=action.n;
-  say(`Your relationship with ${cur.name} is fraying. How will you work on it?`+(cur.tangled?String.fromCharCode(10,10)+`It's complicated right now, so every cord to ${cur.name} takes longer.`:''));
+  say(`Your relationship with ${cur.name} is fraying. `+reasonFor(cur)+(cur.tangled?` It's complicated right now, so every cord takes more twine.`:'')+NL+`How will you work on it?`);
   renderChoices();updateTop();
 }
 function renderChoices(){
@@ -490,13 +555,15 @@ document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>c
 $('skip').addEventListener('click',()=>{cur.parked=true;queue.push(cur);say(`You put off deciding about ${cur.name} for now. You'll come back to them later.`);settle()});
 function choose(a){
   if(a==='sticker'){action={a,n:cur.cell.nb.filter(n=>!cur.paths.some(pp=>pp.hit===n)).length,t:null};cur.tapes=[];renderChoices();say(`Tap each broken cord to tape it. 0 of ${action.n}.`);return}
-  if(a==='letgo'){$('choose').hidden=true;$('confirm').hidden=false;say(`Let go of ${cur.name}? The broken cords get cut, that part of the net stays open, and ${HRS(LETGO_CM)} of your time comes back to you. You can't undo this.`);return}
+  if(a==='letgo'){$('choose').hidden=true;$('confirm').hidden=false;$('cutNote').hidden=false;$('cutTxt').value='';
+    say(`Letting go of ${cur.name} can't be undone. You'll cut every cord between you yourself, and that part of your net stays open.`);return}
   action={a,n:cur.cell.nb.length,t:null};cur.partial=a;cur.partialN=action.n;
   renderChoices();
   say(`Drag a cord from ${cur.name}'s knot to a circled knot. 0 of ${action.n}.`);
 }
-$('lgYes').addEventListener('click',()=>{cur.state='letgo';action=null;twine+=LETGO_CM;say(`You let go of ${cur.name}. ${HRS(LETGO_CM)} of your time comes back to you.`);settle()});
-$('lgNo').addEventListener('click',()=>{$('confirm').hidden=true;$('choose').hidden=false;say(`Your relationship with ${cur.name} is fraying. How will you work on it?`)});
+$('lgYes').addEventListener('click',()=>{$('confirm').hidden=true;$('cutNote').hidden=true;cur.cutNote=$('cutTxt').value.trim();
+  action={a:'cut',n:cur.cell.nb.length,t:null};cur.cuts=[];say(`Cut each cord between you and ${cur.name}, one at a time. Drag across a cord to cut it.`)});
+$('lgNo').addEventListener('click',()=>{$('confirm').hidden=true;$('cutNote').hidden=true;$('choose').hidden=false;say(`Your relationship with ${cur.name} is fraying. `+reasonFor(cur)+NL+`How will you work on it?`)});
 function settle(){
   $('choose').hidden=true;$('confirm').hidden=true;$('after').hidden=false;
   $('next').textContent=queue.length?`Next: ${queue[0].name}`:'See the whole net';updateTop();
@@ -526,7 +593,7 @@ function supportSummary(){
   return (holding.length?` Still holding: ${holding.join(', ')}.`:'')+(missing.length?` Missing: ${missing.join(', ')}.`:'');
 }
 function finishAll(msg){
-  running=false;ended=true;endAt=now();showOverview('This is your net now.'+String.fromCharCode(10,10)+'Where did your time go, and is that where you meant it to go?');target={x:320,y:268,z:.88};
+  running=false;ended=true;endAt=now();showOverview('This is your net now. Where did your twine go, and is that where you meant it to go?');target={x:320,y:268,z:.88};
   $('after').hidden=true;$('end').hidden=false;updateTop();
 }
 
@@ -534,8 +601,9 @@ function finishAll(msg){
 const rnd=s=>{const x=Math.sin(s*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
 const TW={mid:'#e3c08a',light:'#efd7ad',knot:'#c99b62',dark:'#8a6238',ink:'#33313b',pole:'#d9b27c'};
 const sagged=p=>p&&p.state==='sticker'; // only tape makes a knot hang wrong; fraying and re-tied knots sit in place
-const pos=k=>{const tp=k.p&&k.p.state==='sticker';return{x:k.x+(tp?6:0),y:k.y+(sagged(k.p)?(tp?24:9):0)}};
+const pos=k=>{const tp=k.p&&k.p.state==='sticker',sl=k.p&&k.p.slipped&&k.p.state!=='letgo'?22:0;return{x:k.x+(tp?6:0)+(sl?5:0),y:k.y+(sagged(k.p)?(tp?24:9):0)+sl}}; // someone whose support was cut slips down
 
+const GH=1,woven=c=>c.pk||c.a.you||c.b.you;
 const supCol=()=>null; // cords stay plain twine; the corner zones carry the support types
 function cordPath(ax,ay,bx,by,s){const mx=(ax+bx)/2+(rnd(s)-.5)*2.5,my=(ay+by)/2+3+rnd(s+1)*2.5;cx.beginPath();cx.moveTo(ax,ay);cx.quadraticCurveTo(mx,my,bx,by)}
 /* support colours are twisted into the cord like a two- or three-ply rope */
@@ -629,15 +697,27 @@ function tapeWrap(a,b,u,lw){
     cx.beginPath();cx.moveTo(-1.6,-3);cx.lineTo(.3,3);cx.moveTo(1,-3.1);cx.lineTo(2.6,2.7);cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=.45*lw;cx.stroke();cx.restore()}
   cx.restore();
 }
-/* a little mushroom growing out of the wooden pole, in the same flat, ink-outlined style */
-function mushroom(x,y,sz,cap,lw,tilt){
+/* little mushroom friends growing out of the wooden pole: chubby bodies, dot eyes, blush, tiny feet */
+function mushroom(x,y,s,cap,lw,tilt,kind){
   cx.save();cx.translate(x,y);cx.rotate(tilt);cx.lineJoin='round';cx.lineCap='round';
-  cx.beginPath();cx.moveTo(-2.3*sz,0);cx.quadraticCurveTo(-2.6*sz,-3.5*sz,-1.7*sz,-6.4*sz);cx.lineTo(1.7*sz,-6.4*sz);cx.quadraticCurveTo(2.6*sz,-3.5*sz,2.3*sz,0);cx.closePath();
-  cx.fillStyle='#fffaf1';cx.fill();cx.strokeStyle=TW.ink;cx.lineWidth=1*lw;cx.stroke();
-  cx.beginPath();cx.moveTo(-6.6*sz,-6*sz);cx.bezierCurveTo(-6.2*sz,-13.2*sz,6.2*sz,-13.2*sz,6.6*sz,-6*sz);cx.quadraticCurveTo(0,-7.6*sz,-6.6*sz,-6*sz);cx.closePath();
-  cx.fillStyle=cap;cx.fill();cx.stroke();
-  cx.fillStyle='#fff';[[-3,-9.4,1.1],[1.2,-10.6,.9],[3.6,-8.2,.75]].forEach(([dx,dy,r])=>{cx.beginPath();cx.ellipse(dx*sz,dy*sz,r*sz,r*.8*sz,0,0,7);cx.fill()});
-  cx.beginPath();cx.moveTo(-3.6*sz,-8.6*sz);cx.quadraticCurveTo(-3.4*sz,-10.6*sz,-1.6*sz,-11.2*sz);cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=.9*lw;cx.stroke();
+  cx.fillStyle='#fbe3b0';cx.strokeStyle=TW.ink;cx.lineWidth=.9*lw;
+  for(const f of [-1.3,1.3]){cx.beginPath();cx.ellipse(f*s,-.3*s,.95*s,.55*s,0,0,7);cx.fill();cx.stroke()} // feet
+  cx.beginPath();cx.moveTo(-2.4*s,-.6*s);cx.bezierCurveTo(-3.2*s,-3*s,-2.7*s,-6.6*s,-1.8*s,-7.4*s);cx.lineTo(1.8*s,-7.4*s);
+  cx.bezierCurveTo(2.7*s,-6.6*s,3.2*s,-3*s,2.4*s,-.6*s);cx.quadraticCurveTo(0,.5*s,-2.4*s,-.6*s);cx.closePath();cx.fill();cx.stroke(); // chubby body
+  cx.fillStyle='rgba(242,120,140,.55)';for(const f of [-1.6,1.6]){cx.beginPath();cx.ellipse(f*s,-3.1*s,.62*s,.38*s,0,0,7);cx.fill()} // blush
+  cx.fillStyle=TW.ink;for(const f of [-.95,.95]){cx.beginPath();cx.arc(f*s,-3.8*s,.34*s,0,7);cx.fill()} // eyes
+  cx.beginPath();cx.moveTo(-.5*s,-3.15*s);cx.quadraticCurveTo(-.25*s,-2.75*s,0,-3.1*s);cx.quadraticCurveTo(.25*s,-2.75*s,.5*s,-3.15*s);
+  cx.strokeStyle=TW.ink;cx.lineWidth=.6*lw;cx.stroke(); // a tiny w-shaped smile
+  const capPath=()=>{cx.beginPath();cx.moveTo(-7*s,-6.2*s);cx.bezierCurveTo(-6.6*s,-14*s,6.6*s,-14*s,7*s,-6.2*s);cx.quadraticCurveTo(0,-4.7*s,-7*s,-6.2*s);cx.closePath()};
+  if(kind==='gills'){ // a frilly underside peeking out below the rim
+    cx.beginPath();cx.moveTo(-6.3*s,-6*s);cx.quadraticCurveTo(0,-3.9*s,6.3*s,-6*s);cx.quadraticCurveTo(0,-5*s,-6.3*s,-6*s);cx.fillStyle='#fdf3dc';cx.fill();
+    cx.strokeStyle=TW.ink;cx.lineWidth=.8*lw;cx.stroke();
+    cx.beginPath();for(let i=-5;i<=5;i++){cx.moveTo(i*1.05*s,-5.45*s+Math.abs(i)*.06*s);cx.lineTo(i*1.12*s,-4.85*s-Math.abs(i)*.09*s)}cx.lineWidth=.45*lw;cx.stroke()}
+  capPath();cx.fillStyle=cap;cx.fill();cx.strokeStyle=TW.ink;cx.lineWidth=1*lw;cx.stroke();
+  if(kind==='spots'){cx.fillStyle='#fff';[[-3.6,-8.6,.7],[-.6,-11.3,.6],[2.4,-9.5,.75],[4.7,-7.4,.5],[-5.3,-7,.45],[.6,-8,.5]].forEach(([dx,dy,r])=>{cx.beginPath();cx.arc(dx*s,dy*s,r*s,0,7);cx.fill()})}
+  if(kind==='gills'){cx.save();capPath();cx.clip();cx.beginPath();for(let i=-4;i<=4;i++){cx.moveTo(i*.9*s,-11.8*s);cx.quadraticCurveTo(i*1.4*s,-9*s,i*1.62*s,-5.6*s)}
+    cx.strokeStyle='rgba(40,72,52,.45)';cx.lineWidth=.9*lw;cx.stroke();cx.restore()}
+  if(kind==='plain'){cx.beginPath();cx.moveTo(-4.2*s,-9.2*s);cx.quadraticCurveTo(-3*s,-11.2*s,-.8*s,-11.6*s);cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=1.1*lw;cx.stroke()}
   cx.restore();
 }
 function pole(lw){
@@ -645,13 +725,14 @@ function pole(lw){
   cx.beginPath();cx.roundRect?cx.roundRect(X,Y,R-X,12,6):cx.rect(X,Y,R-X,12);cx.fillStyle=TW.pole;cx.fill();cx.strokeStyle=TW.ink;cx.lineWidth=1.2*lw;cx.stroke();
   cx.beginPath();for(let x=X+18;x<R-10;x+=46){cx.moveTo(x,Y+4);cx.quadraticCurveTo(x+10,Y+6,x+22,Y+4.5)}cx.strokeStyle=TW.dark;cx.lineWidth=.8*lw;cx.stroke();
   // three mushrooms growing on the top right of the pole
-  mushroom(R-74,Y+1.5,1.6,'#f28a6a',lw,-.14);mushroom(R-50,Y+1.5,2.2,'#f6a9c0',lw,.04);mushroom(R-28,Y+1.5,1.3,'#f2b84b',lw,.2);
+  cx.font='bold 22px "Gaegu", cursive';cx.textAlign='left';cx.fillStyle=TW.ink;cx.fillText('your network',X+4,Y-6); // the label on the pole
+  mushroom(R-88,Y+1.5,1.7,'#ef8080',lw,-.12,'spots');mushroom(R-55,Y+1.5,2.1,'#8fb29a',lw,.04,'gills');mushroom(R-25,Y+1.5,1.35,'#f2b84b',lw,.16,'plain');
 }
 
 function draw(){
   introStep();
+  if(window.__handOn&&target.z>1.5&&target.z<3)target.z=3;
   const ease=matchMedia('(prefers-reduced-motion:reduce)').matches?1:.1;
-  if(cur)target.z=window.__handOn?3.4:ZOOM;
   for(const k of ['x','y','z'])cam[k]+=(target[k]-cam[k])*ease;
   const lw=1/Math.sqrt(cam.z),ink=TW.ink,fd=endAt?1-.7*Math.min(1,(now()-endAt)/1500):1;
   const touched=new Set();if(endAt)people.forEach(p=>{touched.add(p.cell);p.cell.nb.forEach(n=>touched.add(n))});
@@ -660,69 +741,81 @@ function draw(){
   cx.lineCap='round';cx.lineJoin='round';
   const t=intro?now()-intro.t:1e9,shown=intro?Math.floor(Math.min(1,t/INTRO.draw)*cords.length):cords.length;
   cx.globalAlpha=fd;pole(lw);cx.globalAlpha=1;
-  if(people.some(p=>p.support.length)){const mx=(NET.x0+NET.x1)/2,my=(NET.y0+NET.y1)/2,Q={emotional:[NET.x0-14,NET.y0-8,mx,my],practical:[mx,NET.y0-8,NET.x1+14,my],advice:[NET.x0-14,my,mx,NET.y1+18],feedback:[mx,my,NET.x1+14,NET.y1+18]};
-    cx.save();cx.globalAlpha=.16;for(const t in Q){const [x1,y1,x2,y2]=Q[t];cx.fillStyle=SUPC[t];cx.fillRect(x1,y1,x2-x1,y2-y1)}cx.restore();
-  }
+  {const B=zoneBox();for(const z of ZORDER)fillZone(z,.12);cx.save();cx.fillStyle='#f6a9c0';cx.globalAlpha=.06;for(let i=1;i<=3;i++){const y=B.y0+(B.y1-B.y0)*i/4;cx.fillRect(B.x0,y,B.x1-B.x0,B.y1-y)}cx.restore()} // flat bands: deeper is warmer
   // hanging lines from the top row to the pole
-  cx.globalAlpha=fd;for(const k of knots)if(k.j===0&&(!intro||cords.some(c=>c.a===k&&c.n<shown))){cx.beginPath();cx.moveTo(k.x,k.y);cx.lineTo(k.x,NET.y0-24);cx.strokeStyle=ink;cx.lineWidth=3.2*lw;cx.stroke();cx.strokeStyle=TW.mid;cx.lineWidth=1.9*lw;cx.stroke()}cx.globalAlpha=1;
+  drawRope(lw);drawPathSegs(lw);drawShapes(lw);cx.globalAlpha=fd*GH;for(const k of knots)if(k.j===0&&(!intro||cords.some(c=>c.a===k&&c.n<shown))){cx.beginPath();cx.moveTo(k.x,k.y);cx.lineTo(k.x,NET.y0-24);cx.strokeStyle=ink;cx.lineWidth=3.2*lw;cx.stroke();cx.strokeStyle=TW.mid;cx.lineWidth=1.9*lw;cx.stroke()}cx.globalAlpha=1;
   // holes where someone was let go: an open, empty gap edged with a faint dashed line
-  for(const p of people)if(p.state==='letgo'&&p.cell.nb.length>2){const k=p.cell,ring=k.nb.slice().sort((a,b)=>Math.atan2(a.y-k.y,a.x-k.x)-Math.atan2(b.y-k.y,b.x-k.x));
+  for(const p of people)if(p.state==='letgo'&&!p.untied&&p.cell.nb.length>2){const k=p.cell,ring=k.nb.slice().sort((a,b)=>Math.atan2(a.y-k.y,a.x-k.x)-Math.atan2(b.y-k.y,b.x-k.x));
     cx.beginPath();ring.forEach((n,i)=>i?cx.lineTo(n.x,n.y):cx.moveTo(n.x,n.y));cx.closePath();cx.fillStyle=css('--cream');cx.fill();
     cx.setLineDash([3,4]);cx.strokeStyle='rgba(51,49,59,.35)';cx.lineWidth=1*lw;cx.stroke();cx.setLineDash([])}
   // the mesh
   for(const c of cords){
     if(c.n>=shown)continue;
     const p=c.pk;
-    if(p&&p.state==='letgo'){const N=c.a===p.cell?c.b:c.a;stub(N,p.cell,.3,lw,false,null);continue}
+    if(p&&p.state==='letgo'){if(p.untied)continue;const N=c.a===p.cell?c.b:c.a;stub(N,p.cell,.3,lw,false,null);continue}
+    if(p&&p.state==='unreached')continue; // never reached: no cords to fray
     if(p&&p.state!=='whole'){const P=pos(p.cell),N=c.a===p.cell?c.b:c.a,f=.27,cl=false;
-      if(p.paths.some(pp=>pp.hit===N))continue;const sc=supCol(p,p.cell,N);if(p.tangled)tangledStub(P,N,c.seed,lw);else stub(P,N,f,lw,cl,sc);stub(N,P,f,lw,cl,sc);continue}
+      if(p.paths.some(pp=>pp.hit===N))continue;
+      if(p.drift)cx.globalAlpha=.45; // drifting: the frayed ends fade
+      if(p.cuts&&p.cuts.includes(p.cell.nb.indexOf(N))){stub(P,N,.18,lw,true,null);stub(N,P,.18,lw,true,null);continue}
+      const sc=supCol(p,p.cell,N);if(p.tangled)tangledStub(P,N,c.seed,lw);else stub(P,N,f,lw,cl,sc);stub(N,P,f,lw,cl,sc);continue}
+    continue; // untied mesh isn't drawn: the net is only what you've tied
     const red=intro&&c.n>shown-10;
     const pc=c.pk?supCol(c.pk,c.pk.cell,c.a===c.pk.cell?c.b:c.a):null;
-    cx.globalAlpha=c.pk?1:fd;cord(c.a.x,c.a.y,c.b.x,c.b.y,c.seed,lw,red?css('--red'):pc||TW.mid);cx.globalAlpha=1;
+    if(p&&p.wovenAt&&now()-p.wovenAt<900){const f=(now()-p.wovenAt)/900,P=p.cell,N=c.a===P?c.b:c.a; // the new person's cords weave out from their knot
+      cx.globalAlpha=GH;cord(c.a.x,c.a.y,c.b.x,c.b.y,c.seed,lw);cx.globalAlpha=1;cord(P.x,P.y,P.x+(N.x-P.x)*f,P.y+(N.y-P.y)*f,c.seed,lw,css('--red'));continue}
+    cx.globalAlpha=woven(c)?1:fd*GH;cord(c.a.x,c.a.y,c.b.x,c.b.y,c.seed,lw,red?css('--red'):pc||TW.mid);cx.globalAlpha=1;
   }
   // tails hanging off the bottom row
-  cx.globalAlpha=fd;if(!intro||t>INTRO.draw)for(const k of knots)if(k.bottom){for(const s of [-1,1]){cx.beginPath();cx.moveTo(k.x,k.y);cx.quadraticCurveTo(k.x+s*4,k.y+8,k.x+s*5,k.y+14);cx.strokeStyle=ink;cx.lineWidth=3.2*lw;cx.stroke();cx.strokeStyle=TW.mid;cx.lineWidth=1.9*lw;cx.stroke()}}cx.globalAlpha=1;
+  cx.globalAlpha=fd*GH;if(false)for(const k of knots)if(k.bottom){for(const s of [-1,1]){cx.beginPath();cx.moveTo(k.x,k.y);cx.quadraticCurveTo(k.x+s*4,k.y+8,k.x+s*5,k.y+14);cx.strokeStyle=ink;cx.lineWidth=3.2*lw;cx.stroke();cx.strokeStyle=TW.mid;cx.lineWidth=1.9*lw;cx.stroke()}}cx.globalAlpha=1;
+  drawLinks(lw);
   // cords people have laid back in
   for(const p of people){
     const a=p.state==='open'?(p===cur&&action?action.a:p.partial||null):p.state;
     if(p.state!=='letgo'&&p.paths.length)p.paths.forEach((pts,k)=>layCord(pts,a==='rushed'?'rushed':'weave',k,lw,1,p.support));
     if(p===cur&&drag&&action&&action.a!=='sticker'){const q=drag.path[drag.path.length-1],P0=pos(p.cell),src=Math.hypot(drag.path[0].x-P0.x,drag.path[0].y-P0.y)<REACH?q:drag.path[0];
       const hn=p.cell.nb.reduce((a,n)=>{const d=Math.hypot(src.x-n.x,src.y-n.y);return d<a.d?{n,d}:a},{n:null,d:1e9}).n;drag.path.type=hn?dirType(p.cell,hn):null;
-      layCord(drag.path,action.a,p.paths.length,lw,.8,p.support)}
+      layCord(drag.path,action.a==='shape'?'weave':action.a,p.paths.length,lw,.8,p.support)}
   }
   // knots
   for(const k of knots){
     if(intro&&!cords.some(c=>(c.a===k||c.b===k)&&c.n<shown))continue;
     const p=k.p;
-    if(!p){cx.globalAlpha=touched.has(k)?1:fd;knot(k.x,k.y,3.2,lw);cx.globalAlpha=1;continue}
+    if(k.you){youKnot(k,lw);continue}
+    if(!p){if(!k.nb.some(n=>n.p&&n.p.state!=='letgo')&&!pathKnots.has(k)&&k.j!==0){cx.beginPath();cx.arc(k.x,k.y,1.1,0,7);cx.fillStyle='rgba(51,49,59,.22)';cx.fill();continue} // a faint dot where a knot could go
+      cx.globalAlpha=!endAt||touched.has(k)?1:fd;knot(k.x,k.y,3.2,lw);cx.globalAlpha=1;continue}
     if(p.state==='letgo')continue;
     const P=pos(k);
     knot(P.x,P.y,p.state==='weave'?5.6:p.state==='rushed'?4.6:4.4,lw,p.state==='weave'?'tied':p.state==='rushed'?'loose':null);
   }
-  for(const p of people)if((p.state==='sticker'||p.state==='open')&&p.tapes)p.tapes.forEach(tp=>tapeWrap(pos(p.cell),pos(p.cell.nb[tp.i]),tp.u,lw));
+  for(const p of people)if((p.state==='sticker'||p.state==='open'||p.state==='weave')&&p.tapes)p.tapes.forEach(tp=>tapeWrap(pos(p.cell),pos(p.cell.nb[tp.i]),tp.u,lw));
   if(cur&&action&&action.a==='sticker'&&hoverPt){const P=pos(cur.cell);let ang=-.4,bd=1e9;
     cur.cell.nb.forEach((n,i)=>{if(cur.tapes.some(x=>x.i===i)||cur.paths.some(pp=>pp.hit===n))return;const N=pos(n),mx=(P.x+N.x)/2,my=(P.y+N.y)/2,d=Math.hypot(hoverPt.x-mx,hoverPt.y-my);if(d<bd){bd=d;ang=Math.atan2(N.y-P.y,N.x-P.x)}});
     flatTape(hoverPt.x,hoverPt.y,bd<30?ang:-.4,lw)}
+  if(cur&&action&&action.a==='cut'&&hoverPt){cx.font='18px "Segoe UI Symbol", sans-serif';cx.textAlign='center';cx.fillStyle=TW.ink;cx.fillText('\u2702',hoverPt.x,hoverPt.y+6)}
   // where to tie: the person's knot and its neighbours, circled
-  if(cur&&action){cx.setLineDash([4,3]);cx.strokeStyle=css('--green');cx.lineWidth=1.6*lw;
-    for(const n of [cur.cell,...cur.cell.nb.filter(n=>action.a!=='weave'||!cur.paths.some(pp=>pp.hit===n))]){const P=pos(n),col=n===cur.cell?null:supCol(cur,cur.cell,n);cx.strokeStyle=col||css('--green');cx.lineWidth=(col?2.4:1.6)*lw;cx.beginPath();cx.arc(P.x,P.y,REACH*.5,0,7);cx.stroke()}cx.setLineDash([])}
+  if(cur&&action&&action.a!=='cut'&&action.a!=='shape'){cx.setLineDash([4,3]);cx.strokeStyle=css('--green');cx.lineWidth=1.6*lw;
+    for(const n of [cur.cell,...cur.cell.nb.filter(n=>action.a!=='weave'||!cur.paths.some(pp=>pp.hit===n)).sort((u,v)=>u.y-v.y||u.x-v.x).slice(0,1)]){const P=pos(n),col=n===cur.cell?null:supCol(cur,cur.cell,n);cx.strokeStyle=col||css('--green');cx.lineWidth=(col?2.4:1.6)*lw;cx.beginPath();cx.arc(P.x,P.y,REACH*.5,0,7);cx.stroke()}cx.setLineDash([])}
   // the needle leading the thread during the intro
   if(intro&&shown<cords.length&&shown>0){const c=cords[shown-1];cx.beginPath();cx.moveTo(c.b.x-6,c.b.y-6);cx.lineTo(c.b.x+4,c.b.y+4);cx.strokeStyle='#77727f';cx.lineWidth=2;cx.stroke()}
   // zone labels sit on top of the cords so they stay readable
-  if(people.some(p=>p.support.length)){const mx=(NET.x0+NET.x1)/2,my=(NET.y0+NET.y1)/2,L={emotional:[NET.x0-8,NET.y0+12,'left'],practical:[NET.x1+8,NET.y0+12,'right'],advice:[NET.x0-8,NET.y1+12,'left'],feedback:[NET.x1+8,NET.y1+12,'right']};
-    cx.font='bold 20px "Gaegu", cursive';for(const t in L){const [lx,ly,al]=L[t];cx.textAlign=al;cx.lineJoin='round';cx.lineWidth=6;cx.strokeStyle=css('--cream');cx.strokeText(t,lx,ly);cx.fillStyle=t==='practical'?'#c98b12':SUPC[t];cx.fillText(t,lx,ly)}}
+  if(!cur){const B=zoneBox(),W=(B.x1-B.x0)/4;cx.font='bold 19px "Gaegu", cursive';cx.textAlign='center';cx.lineJoin='round';
+    ZORDER.forEach((t,i)=>{const lx=B.x0+W*(i+.5),ly=NET.y0-4;cx.lineWidth=6;cx.strokeStyle=css('--cream');cx.strokeText(t,lx,ly);cx.fillStyle=t==='practical'?'#c98b12':SUPC[t];cx.fillText(t,lx,ly)});
+    if(!ended&&cam.z<1.3)drawHeartMark()} // the axis is for the whole-net view
   // name tags hang under each person's knot in the overview
   if(!cur&&(!intro||t>INTRO.draw)){
     const drop=intro?Math.min(1,(t-INTRO.draw)/(INTRO.tags-INTRO.draw)):1,dy=(1-drop)*-24;
     cx.globalAlpha=drop;cx.font='24px "Gaegu", cursive';cx.textAlign='center';
+    if(YOU){const P=pos(YOU),tw=cx.measureText('you').width+16,ly=P.y+16;cx.beginPath();cx.roundRect?cx.roundRect(P.x-tw/2,ly,tw,24,9):cx.rect(P.x-tw/2,ly,tw,24);cx.fillStyle='#fffaf1';cx.fill();cx.strokeStyle=ink;cx.lineWidth=1;cx.stroke();cx.fillStyle=ink;cx.fillText('you',P.x,ly+18)}
     for(const p of people){const P=pos(p.cell),tw=cx.measureText(p.name).width+16,ly=P.y+14+dy;
       cx.beginPath();cx.moveTo(P.x,P.y+4);cx.lineTo(P.x,ly);cx.strokeStyle=ink;cx.lineWidth=.9;cx.stroke();
       cx.beginPath();cx.roundRect?cx.roundRect(P.x-tw/2,ly,tw,24,9):cx.rect(P.x-tw/2,ly,tw,24);
       // solid tag, white name: red while fraying, then the colour of what you did
-      cx.fillStyle={open:css('--red'),weave:'#2a6fd6',sticker:'#e0779d',letgo:'#9a96a3',whole:css('--red')}[p.state]||css('--red');cx.fill();cx.strokeStyle=ink;cx.lineWidth=1;cx.stroke();
+      cx.fillStyle=p.state==='letgo'||p.state==='unreached'?'#9a96a3':!p.feel||p.state==='whole'?'#33313b':({good:'#3f9d5c',mixed:'#d99a1e','not sure':'#d99a1e',distant:'#e8742c',tense:'#d63c34'}[p.feel]||'#33313b');cx.fill();cx.strokeStyle=ink;cx.lineWidth=1;cx.stroke();
       cx.fillStyle='#fff';cx.fillText(p.name,P.x,ly+18)}
     cx.globalAlpha=1;
   }
+  weaveOverlay(lw,ink);
   strandSummary(lw);
 }
 
@@ -735,7 +828,7 @@ function strandSummary(lw){
   const end=X0+(X1-X0)*k,wy=x=>Y+Math.sin(x*.09)*1.8;
   const run=(x1,x2)=>{cx.beginPath();for(let x=x1;x<=x2+.01;x+=2){const y=wy(Math.min(x,x2));x===x1?cx.moveTo(x,y):cx.lineTo(Math.min(x,x2),y)}};
   cx.save();cx.lineCap='round';cx.lineJoin='round';
-  cx.font='bold 17px "Gaegu", cursive';cx.textAlign='left';cx.fillStyle=TW.ink;cx.globalAlpha=Math.min(1,k*3);cx.fillText('where your time went',X0,Y-14);cx.globalAlpha=1;
+  cx.font='bold 17px "Gaegu", cursive';cx.textAlign='left';cx.fillStyle=TW.ink;cx.globalAlpha=Math.min(1,k*3);cx.fillText('where your twine went',X0,Y-14);cx.globalAlpha=1;
   run(X0,end);cx.strokeStyle=TW.ink;cx.lineWidth=7*lw;cx.stroke();
   let x=X0;
   for(const u of used){const w=(X1-X0)*u.cm/total,x2=Math.min(x+w,end);if(x2>x){run(x,x2);cx.strokeStyle=u.col;cx.lineWidth=5*lw;cx.stroke()}
@@ -745,8 +838,8 @@ function strandSummary(lw){
   if(k>=1){
     if(X1-x>26){cx.font='16px "Gaegu", cursive';cx.textAlign='center';cx.fillStyle=css('--ink-soft');cx.fillText('unused',(x+X1)/2,Y+20)}
     cx.beginPath();for(const t of [-.5,-.2,.1,.4]){cx.moveTo(X1,wy(X1));cx.lineTo(X1+6*Math.cos(t),wy(X1)+6*Math.sin(t))}cx.strokeStyle=TW.dark;cx.lineWidth=.8*lw;cx.stroke();
-    const none=people.filter(p=>!(p.cm>0)||p.state==='letgo').map(p=>p.name);
-    if(none.length){cx.font='16px "Gaegu", cursive';cx.textAlign='right';cx.fillStyle=css('--ink-soft');cx.fillText('no time for: '+none.join(', '),X1,Y-14)}
+    const none=people.filter(p=>p.state==='unreached').map(p=>p.name);
+    if(none.length){cx.font='16px "Gaegu", cursive';cx.textAlign='right';cx.fillStyle=css('--ink-soft');cx.fillText('out of reach: '+none.join(', '),X1,Y-14)}
   }
   cx.restore();
 }
@@ -755,13 +848,38 @@ function strandSummary(lw){
 function pt(e){const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,py=(e.clientY-r.top)*H/r.height,t=now(),a=action&&action.a==='weave'?steady.amp:0; // the wobble only affects tying cords, not placing tape
   return{x:cam.x+(px-W/2)/cam.z+a*(Math.sin(t*.011)+.6*Math.sin(t*.027+1.3)),y:cam.y+(py-H/2)/cam.z+a*(Math.cos(t*.013)+.6*Math.sin(t*.031+.4))}}
 cv.addEventListener('pointerdown',e=>{
+  if(phase==='weave'&&wv&&wv.step==='path'){try{cv.setPointerCapture(e.pointerId)}catch(_){}drag={path:[pt(e)],t:now(),cam:e.pointerId===77};return}
+  if(phase==='weave'&&!(wv&&wv.step==='tie'))return; // tying in uses the same hand-drawn cords as mending
   if(!cur||!action)return;
   try{cv.setPointerCapture(e.pointerId)}catch(_){}const q=pt(e);drag={path:[q],t:now(),cam:e.pointerId===77};
 });
 cv.addEventListener('pointerleave',()=>hoverPt=null);
 cv.addEventListener('pointermove',e=>{hoverPt=pt(e);if(!drag)return;const q=pt(e),l=drag.path[drag.path.length-1];if(Math.hypot(q.x-l.x,q.y-l.y)>1.2)drag.path.push(q)});
 cv.addEventListener('pointerup',e=>{
+  if(phase==='weave'&&wv.step!=='tie'){weaveUp(e);return}
   if(!drag)return;const {path,t,cam:byHand}=drag;path.push(pt(e));drag=null;
+  if(action.a==='cut'){
+    const P=pos(cur.cell);let best=null,bd=byHand?30:16;
+    cur.cell.nb.forEach((n,i)=>{if(cur.cuts.includes(i))return;const N=pos(n),dx=N.x-P.x,dy=N.y-P.y;
+      for(const q of path){const u=Math.max(.12,Math.min(.88,((q.x-P.x)*dx+(q.y-P.y)*dy)/(dx*dx+dy*dy))),d=Math.hypot(P.x+dx*u-q.x,P.y+dy*u-q.y);if(d<bd){bd=d;best=i}}});
+    if(best===null){say('Drag right across one of the cords to cut it.');return}
+    cur.cuts.push(best);const n=cur.cell.nb[best];cur.paths=cur.paths.filter(pp=>pp.hit!==n);if(cur.tapes)cur.tapes=cur.tapes.filter(tp=>tp.i!==best);
+    const left=action.n-cur.cuts.length;
+    if(!left){letGoDone();return}
+    else say(action.kind==='untie'?(left===1?'One knot left to unpick.':`${left} knots left to unpick.`):cur.cuts.length===1?`The first cord is cut. There's no tying it back now. ${left} to go.`:left===1?'One cord left.':`${left} cords left.`);
+    return;
+  }
+  if(action.a==='shape'){
+    const p=cur,best=p.shape.find(sg=>!p.shapeDone.includes(sg)),R=byHand?REACH*3:REACH*1.3;if(!best){mendDone();return}
+    const s0=path[0],e0=path[path.length-1],d=(q,n)=>Math.hypot(q.x-n.x,q.y-n.y),near=q=>d(q,best[0])<R||d(q,best[1])<R;
+    if(!near(s0)&&!near(e0)){say(`Tie between the two circled knots.`);return}
+    if(!spend(p)){say('You\u0027re out of twine.');return}
+    const [a,b]=best,pts=[{x:a.x,y:a.y},{x:(a.x+b.x)/2+1,y:(a.y+b.y)/2+2.5},{x:b.x,y:b.y}];
+    pathSegs.push({a,b,k:pathSegs.length,pts,owner:p});pathKnots.add(a);pathKnots.add(b);p.shapeDone.push(best);updateTop();
+    const next=p.shape.find(sg=>!p.shapeDone.includes(sg));
+    if(!next){p.shapeWoven=true;mendDone()}else{target={x:(next[0].x+next[1].x)/2,y:(next[0].y+next[1].y)/2,z:ZOOM};say(`Weave the next step with ${p.name}, all the way down.`)}
+    return;
+  }
   if(action.a==='sticker'){
     const q=path[path.length-1],P=pos(cur.cell);let best=null,bd=byHand?30:15;
     cur.cell.nb.forEach((n,i)=>{if(cur.tapes.some(x=>x.i===i)||cur.paths.some(pp=>pp.hit===n))return;const N=pos(n),dx=N.x-P.x,dy=N.y-P.y,u=Math.max(0,Math.min(1,((q.x-P.x)*dx+(q.y-P.y)*dy)/(dx*dx+dy*dy))),d=Math.hypot(P.x+dx*u-q.x,P.y+dy*u-q.y);if(d<bd){bd=d;best={i,u:Math.max(.42,Math.min(.58,u))}}});
@@ -786,31 +904,603 @@ cv.addEventListener('pointerup',e=>{
   let cm=0;for(let i=1;i<path.length;i++)cm+=Math.hypot(path[i].x-path[i-1].x,path[i].y-path[i-1].y);cm=Math.round(cm);
   if(byHand){const d=Math.hypot(path[path.length-1].x-path[0].x,path[path.length-1].y-path[0].y);cm=Math.min(cm,Math.round(d*1.5))} // hands aren't charged for tracking detours
   if(cur.tangled)cm=Math.round(cm*1.5); // a complicated relationship takes more out of you
+  if(!spend(cur)){if(phase==='weave')outOfTwine();else say('You\u0027re out of twine.');return}cm=0; // every cord costs twine, weaving in or mending
   if(cm>twine){say(`That cord would take ${HRS(cm)}, and you only have ${HRS(twine)} left. You can still tape the rest, or let go.`);return}
   twine-=cm;cur.cm=(cur.cm||0)+cm;
   action.t??=t;cur.paths.push(path);
   updateTop();
+  if(phase==='weave'){if(cur.paths.length>=action.n)weaveTied();else say(`${cur.paths.length} of ${action.n} cords tied.`);return}
+  if(action.mend){mendTick();return}
   if(cur.paths.length>=action.n){cur.workMs=now()-action.t;cur.state=action.a;
     const verb={weave:'is tied back in',rushed:'is loosely knotted'}[action.a];
     let msg=`${cur.name} was lovingly worked back in to the network.`;
-    const others=people.filter(p=>p!==cur&&p.state!=='letgo');
-    if(others.length&&Math.random()<.45){const g=others[Math.floor(Math.random()*others.length)];twine+=CORD_CM;msg+=String.fromCharCode(10,10)+`Then ${g.name} checked in on you. 1 hour comes back.`}
     say(msg);action=null;settle()}
   else{say(`${cur.paths.length} of ${action.n} cords. That one took ${HRS(cm)}.`);renderChoices()}
 });
 cv.addEventListener('pointercancel',()=>drag=null);
 
-$('reset').addEventListener('click',()=>{running=false;$('mend').hidden=true;$('intake').hidden=false;cur=null;window.scrollTo(0,0)});
+$('reset').addEventListener('click',()=>{running=false;startWeave();window.scrollTo(0,0)});
+
+/* ================= WEAVE YOUR OWN NET =================
+   You start as one knot. Each person you name is placed where they sit in your life, their part of
+   the net weaves in around them, and you tie them to you (or to each other) with a red thread. */
+let phase='weave',wv=null,links=[],YOU=null,sampler=null;
+const FEELS=[ // how your last interaction felt: this, not the kind of contact, decides what frays
+  {k:'good',fray:0,r:p=>``},
+  {k:'mixed',fray:1,r:p=>``},
+  {k:'distant',fray:2,r:p=>``},
+  {k:'tense',fray:3,r:p=>``},
+  {k:'not sure',fray:0,slack:true,r:p=>``}];
+function reasonFor(p){
+  if(p.note)return `You said: “${p.note}”`;
+  const f=FEELS.find(f=>f.k===p.feel);return f?f.r(p):'';
+}
+/* free text: "my sister Mia, we haven't talked since summer" -> Mia / sister / "we haven't talked since summer" */
+const RELS=['best friend','grandmother','grandfather','grandma','grandpa','mother','father','mom','mum','dad','sister','brother','sibling','aunt','uncle','cousin','partner','husband','wife','boyfriend','girlfriend','fiancé','fiance','friend','roommate','coworker','co-worker','colleague','boss','manager','mentor','teacher','professor','advisor','neighbor','neighbour','therapist','coach','son','daughter','classmate','ex'];
+const STOP=new Set('i me my we our us he she they them his her their the a an and but so who because since when last this that it its is was were have has had not never just really always about with to of in on at for from oldest old best dear'.split(' '));
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+function parseEntry(raw){
+  const text=raw.trim().replace(/\s+/g,' '),low=text.toLowerCase();
+  const rel=RELS.find(r=>new RegExp('(^|[^a-z])'+r+'([^a-z]|$)').test(low))||'';
+  const m=text.match(/^(.*?)(?:\s*[,;:—–]\s*|\s+-\s+|\s+(?=(?:who|because|since|we|but|i|haven't|hasn't|still)\b))(.+)$/i);
+  const head=m?m[1]:text;let note=m?m[2].trim():'';
+  const words=head.split(' ').filter(Boolean),clean=w=>w.replace(/[^\p{L}\p{N}'\u0027-]/gu,'');
+  let name=clean(words.find(w=>/^\p{Lu}/u.test(w)&&!STOP.has(w.toLowerCase())&&!RELS.includes(clean(w).toLowerCase()))||'');
+  if(!name&&rel){const after=head.toLowerCase().split(rel)[1]||'',nx=after.trim().split(' ')[0];name=nx&&!STOP.has(nx)?cap(clean(nx)):cap(rel)}
+  if(!name)name=words.length<=3?head:clean(words[0]);
+  name=cap(name).slice(0,16);
+  if(note.split(' ').length<2)note='';
+  return {name,rel:rel&&rel!==name.toLowerCase()?rel:'',note:note.replace(/[.!]+$/,'')};
+}
+/* on claude.ai the page can ask Claude to read a longer entry; anywhere else the guess above stands */
+try{if(window.claude&&window.claude.use)Promise.resolve(window.claude.use('sample')).then(x=>sampler=x,()=>{})}catch(_){}
+async function refine(raw,guess){
+  if(!sampler||raw.split(/\s+/).length<4)return guess;
+  try{
+    const out=await Promise.race([sampler.json(`A person is naming someone important in their life for a reflective journaling app. From their entry, return JSON with: "name" (the person's first name, or how they refer to them, like "Mom"; at most 16 characters), "relation" (like "sister" or "coworker", or "" if not said), "note" (what they said about how things are between them right now, in their own words, lightly trimmed; or ""). JSON only.\nEntry: ${JSON.stringify(raw)}`,{modelTier:'quick'}),
+      new Promise((_,no)=>setTimeout(()=>no(0),7000))]);
+    if(out&&typeof out.name==='string'&&out.name.trim())return {name:cap(out.name.trim()).slice(0,16),rel:String(out.relation||'').slice(0,24),note:String(out.note||'').slice(0,160)};
+  }catch(_){}
+  return guess;
+}
+const MODE='path'; // 'path': place anyone anywhere, then weave a cord out to them; 'grow': the net only grows outward from what's woven
+const pathSegs=[],pathKnots=new Set();
+const onRope=k=>false; // no rope: the net hangs straight from the pole
+function isWovenFor(k,ex){return k.j===0||pathKnots.has(k)||(k.p&&k.p!==ex)||k.nb.some(n=>n.p&&n.p!==ex)} // the top row is cast on from the pole
+const reached=p=>p.cell.nb.some(n=>isWovenFor(n,p));
+const canPlace0=k=>!k.you&&!k.p&&!k.nb.some(n=>n.p);
+const canPlace=k=>canPlace0(k)&&(MODE!=='grow'||k.nb.some(n=>isWovenFor(n,null)));
+/* four columns hang from the pole, one per kind of support; the deeper someone hangs, the closer they are to your heart */
+const ZORDER=['emotional','practical','advice','feedback'];
+const zoneBox=()=>({x0:NET.x0-14,y0:NET.y0-24,x1:NET.x1+14,y1:NET.y1+14});
+const zoneOf=k=>{const B=zoneBox(),W=(B.x1-B.x0)/4;return ZORDER[Math.max(0,Math.min(3,Math.floor((k.x-B.x0)/W)))]};
+function fillZone(z,a){const B=zoneBox(),W=(B.x1-B.x0)/4,i=ZORDER.indexOf(z);cx.save();cx.globalAlpha=a;cx.fillStyle=SUPC[z];cx.fillRect(B.x0+W*i,B.y0,W,B.y1-B.y0);cx.restore()}
+function drawRope(){}
+function drawHeartMark(){
+  const x=NET.x0-36,y0=NET.y0+6,y1=NET.y1+6;cx.save();cx.lineCap='round';cx.lineJoin='round';
+  cx.beginPath();cx.moveTo(x+14,y0);cx.lineTo(x+14,y1-14);cx.strokeStyle=TW.ink;cx.lineWidth=1.2;cx.stroke(); // the axis line, ending in a heart
+  cx.beginPath();heartPath(x+14,y1-6,6.5);cx.fillStyle='#f6a9c0';cx.fill();cx.strokeStyle=TW.ink;cx.lineWidth=1.1;cx.stroke();
+  cx.translate(x+2,(y0+y1)/2);cx.rotate(-Math.PI/2);cx.font='19px "Gaegu", cursive';cx.textAlign='center';cx.fillStyle=TW.ink;
+  cx.fillText('deeper = closer to your heart',0,0);cx.restore();
+}
+const ZONE_SAY={emotional:'emotional support',practical:'practical help',advice:'advice',feedback:'honest feedback'};
+const hideWeaveBars=()=>['add','placeBar','tieBar','feel','full'].forEach(id=>$(id).hidden=true);
+function startWeave(){
+  build();phase='weave';$('mend').classList.remove('final');$('openLede').hidden=false;ended=false;endAt=0;intro=null;people=[];links=[];queue=[];cur=null;action=null;drag=null;
+  YOU=null;
+  twine=twine0=CORD_CM*BASE_YD;
+  $('intake').hidden=true;$('mend').hidden=false;$('end').hidden=true;$('spool').style.visibility='hidden'; // the twine appears once your mood sets it
+  cam={...OVERVIEW};target={...OVERVIEW};
+  ['who','why','choose','confirm','cutNote','after','mood'].forEach(id=>$(id).hidden=true);
+  pathSegs.length=0;pathKnots.clear();
+  wv={step:'mood',qi:0,p:null};updateTop();askStartMood();
+}
+/* before weaving: how you're feeling sets how much twine you have this year */
+const BASE_YD=20,COST=CORD_CM/3; // every cord you tie uses a third of a yard
+function askStartMood(){
+  wv.step='mood';hideWeaveBars();$('mood').hidden=false;
+  say(`Before you start: how are you feeling?`);
+  $('moods').innerHTML=MOODS.map((m,i)=>`<button class="choice mood" data-i="${i}">${faceSvg(m)}<b>${m.k}</b></button>`).join('');
+  $('moods').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const m=MOODS[+b.dataset.i];twine=twine0=CORD_CM*(BASE_YD+m.hrs);updateTop();$('mood').hidden=true;
+    $('openLede').hidden=true;$('spool').style.visibility=''; // the intro steps aside once you've begun
+    askNext(true,`${m.say}.`)}));
+}
+/* the camera version opens by asking how you'd like to weave: with your hands on camera, or with the mouse */
+const HANDSVG='<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fdf0c8" stroke="#33313b" stroke-width="1.4" filter="url(#wobble)"/><path d="M13.4 23V14.1A1.6 1.6 0 0 1 16.6 14.1V18.2H16.8V12.1A1.6 1.6 0 0 1 20 12.1V18.2H20.2V13.1A1.6 1.6 0 0 1 23.4 13.1V18.6H23.6V16A1.4 1.4 0 0 1 26.4 16V25C26.4 29 23.8 31.5 20 31.5C16.8 31.5 15.2 30 13.8 28L9.8 22.4A1.6 1.6 0 0 1 12.3 20.4L13.4 21.8Z" fill="#fff" stroke="#33313b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+const MOUSESVG='<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fdf0c8" stroke="#33313b" stroke-width="1.4" filter="url(#wobble)"/><rect x="14" y="10" width="12" height="20" rx="6" fill="#fff" stroke="#33313b" stroke-width="1.4"/><path d="M20 10v6M14.5 16h11" stroke="#33313b" stroke-width="1.2"/></svg>';
+function askHow(){
+  wv.step='how';hideWeaveBars();$('mood').hidden=false;say('How would you like to weave?');
+  const cb=$('camBtn');if(cb)cb.hidden=true; // the same choice, asked once up front
+  $('moods').innerHTML=`<button class="choice mood" data-h="hands">${HANDSVG}<b>with my hands</b><small>uses your webcam</small></button><button class="choice mood" data-h="mouse">${MOUSESVG}<b>with my mouse</b></button>`;
+  $('moods').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    if(cb)cb.hidden=false;$('openLede').hidden=true; // the intro belongs to the first screen only
+    if(b.dataset.h==='mouse'){askStartMood();return}
+    $('mood').hidden=true;say('First, a little practice with your hands. Follow the steps on the net.');window.__camStart&&window.__camStart()}));
+}
+window.__askHow=()=>{if(wv&&wv.step==='mood'&&!people.length)askHow()};
+window.__afterPractice=()=>{if(wv&&wv.step==='how')askStartMood()};
+function spend(p){if(twine<COST-.01)return false;twine-=COST;p.cm=(p.cm||0)+COST;updateTop();return true}
+/* out of twine: whoever you were reaching for stays out of reach this year, and the net is finished */
+function outOfTwine(){
+  const p=wv.p;wv.out=true;p.state='unreached';cur=null;action=null;wv.pk=null;wv.need=[];target={...OVERVIEW};wv.step='tie';
+  askFeel(`You've run out of twine. ${p.name} stays out of reach.`);
+}
+function showWhy(p){const t=[p.rel,p.note?`“${p.note}”`:''].filter(Boolean).join(' · ');$('why').textContent=t;$('why').hidden=!t}
+function askNext(first,pre=''){
+  wv.step='ask';wv.p=null;hideWeaveBars();$('add').hidden=false;$('who').hidden=true;$('why').hidden=true;
+  const q=PROMPTS[wv.qi%PROMPTS.length].q;
+  $('status').classList.toggle('long',!!first);
+  $('addQ').textContent=q;
+  say(first?(pre?pre+NL:'')+`Let\u0027s weave in your first person.`:(pre?pre+NL:'')+`Who else?`);
+  $('enoughBtn').hidden=!people.length;$('exampleBtn').hidden=false;
+  $('addIn').value='';
+}
+$('otherQ').addEventListener('click',()=>{wv.qi++;$('addQ').textContent=PROMPTS[wv.qi%PROMPTS.length].q;$('addIn').focus()});
+$('addForm').addEventListener('submit',async e=>{
+  e.preventDefault();const raw=$('addIn').value.trim();if(!raw||wv.step!=='ask')return;
+  $('openLede').hidden=true; // the opening line steps aside once you start weaving
+  $('status').classList.remove('long');
+  let g=parseEntry(raw);
+  if(sampler&&raw.split(/\s+/).length>=4){wv.step='reading';$('add').hidden=true;say('Reading that…');g=await refine(raw,g)}
+  if(people.some(p=>p.name.toLowerCase()===g.name.toLowerCase())){wv.step='ask';$('add').hidden=false;say(`${g.name} is already in your net. Who else?`);return}
+  wv.p={name:g.name,rel:g.rel,note:g.note,raw,why:[PROMPTS[wv.qi%PROMPTS.length].why]};wv.step='place';
+  hideWeaveBars();$('placeBar').hidden=false;$('who').hidden=false;$('who').textContent=g.name;showWhy(wv.p);
+  say(`Where does ${g.name} hang in your net?`);
+});
+$('redo').addEventListener('click',()=>{const raw=wv.p?wv.p.raw:'';askNext(false);$('addIn').value=raw;$('addIn').focus()});
+function placePerson(k,quick){
+  const d=wv.p,p={name:d.name,rel:d.rel,note:d.note,why:d.why,feel:d.feel,last:d.last,support:[],cell:k,effort:3,state:'whole',paths:[],timeMs:0,workMs:0,reached:false,wovenAt:now()};
+  p.support=[zoneOf(k)];k.p=p;cords.forEach(c=>{if(c.a===k||c.b===k)c.pk=p});people.push(p);wv.p=p;wv.step='tie';
+  hideWeaveBars();$('who').hidden=false;$('who').textContent=p.name;
+  if(quick)return;
+  if(MODE==='path'&&!reached(p)){wv.step='path';
+    wv.knotsDone=0;startPath(p,`${p.name} gives you ${ZONE_SAY[p.support[0]]}.`+NL+`Weave ${p.name} in, all the way down.`);return}
+  startTie(p,`${p.name} gives you ${ZONE_SAY[p.support[0]]}.`);
+}
+function startTie(p,pre){
+  wv.step='tie';cur=p;action={a:'weave',n:p.cell.nb.length,t:null};target={x:p.cell.x,y:p.cell.y+8,z:ZOOM};
+  say(pre+NL+`Now tie ${p.name} into your net. Drag a cord from their knot to each circled knot.`);
+}
+/* weaving down is done cord by cord: each drag ties one cord from a woven knot to the next dot */
+const PATHZOOM=2.1;
+/* weaving down, knot by knot: each knot on the way is tied on all its sides, like real netting,
+   then the view moves to the next knot below, toward the person */
+const segExists=(a,b)=>pathSegs.some(sg=>(sg.a===a&&sg.b===b)||(sg.a===b&&sg.b===a));
+function addSeg(a,b,pts){if(segExists(a,b))return;pathSegs.push({a,b,k:pathSegs.length,pts,owner:wv&&wv.p});pathKnots.add(a);pathKnots.add(b)}
+const sidesOf=(K,p)=>K.nb.filter(n=>n!==p.cell&&!n.p);
+/* the chain runs straight down the person's own column of knots: one knot every second row,
+   each tied on all four sides, so the cords form a stack of diamonds */
+const below=K=>knots.find(n=>n.x===K.x&&n.y===K.y+SP);
+function chainFrom(p){const col=knots.filter(n=>n.x===p.cell.x&&n.y<p.cell.y).sort((a,b)=>a.y-b.y);return col}
+function nextChainKnot(K,p){let n=K?below(K):chainFrom(p)[0];while(n&&n.p&&n!==p.cell)n=below(n);return n&&n!==p.cell&&n.y<p.cell.y?n:null}
+function startPath(p,msg){const first=nextChainKnot(null,p);if(!first){startTie(p,msg);return}beginKnot(first,msg)}
+function beginKnot(K,msg){
+  const p=wv.p;wv.pk=K;pathKnots.add(K);wv.need=sidesOf(K,p).filter(n=>!segExists(K,n)).sort((u,v)=>u.y-v.y||u.x-v.x);wv.sides=sidesOf(K,p).length;
+  target={x:K.x,y:K.y+10,z:PATHZOOM};
+  if(!wv.need.length){finishKnot();return}
+  say(msg||`Weave ${wv.p.name} in, all the way down.`);
+}
+function finishKnot(){
+  const p=wv.p,K=wv.pk;wv.knotsDone=(wv.knotsDone||0)+1;
+  if(reached(p)){wv.pk=null;wv.need=[];const n=wv.knotsDone;startTie(p,`You've reached ${p.name}, ${n} ${n===1?'knot':'knots'} down.`);return}
+  const next=nextChainKnot(K,p);
+  if(!next){wv.pk=null;wv.need=[];startTie(p,`You've reached ${p.name}.`);return}
+  beginKnot(next);
+}
+function layPath(pts,byHand){
+  const p=wv.p,K=wv.pk;if(!K)return;
+  const near=q=>{let b=null,bd=REACH*.9;for(const n of knots){const d=Math.hypot(q.x-n.x,q.y-n.y);if(d<bd){bd=d;b=n}}return b};
+  let a=near(pts[0]),b=near(pts[pts.length-1]);
+  if(byHand){ // hands are less precise: the cord starts at this knot, and goes to the circled dot nearest either hand
+    const ends=[pts[0],pts[pts.length-1]];let best=null,bd=REACH*3.2;
+    for(const n of wv.need)for(const q of ends){const d=Math.hypot(q.x-n.x,q.y-n.y);if(d<bd){bd=d;best=n}}
+    if(best){a=K;b=best;pts=[{x:K.x,y:K.y},...pts,{x:best.x,y:best.y}]}}
+  if(b===K&&a!==K){[a,b]=[b,a];pts=pts.slice().reverse()}
+  {const t=[b,a].find(n=>n&&n!==K&&wv.need.includes(n));if(t&&a!==K){pts=[{x:K.x,y:K.y},{x:(K.x+t.x)/2+1,y:(K.y+t.y)/2+2.5},{x:t.x,y:t.y}];a=K;b=t}} // a cord drawn to the circled dot ties it, wherever it started
+  if(a!==K){say(`Tie from the knot in the middle, out to each circled dot.`);return}
+  if(!b||!wv.need.includes(b)){say(b&&segExists(K,b)?'That side is already tied.':`Tie to one of the circled dots around this knot.`);return}
+  const hand=pts.slice();hand[0]={x:K.x,y:K.y};hand[hand.length-1]={x:b.x,y:b.y};
+  if(!spend(p)){outOfTwine();return}
+  addSeg(K,b,hand);wv.need=wv.need.filter(n=>n!==b);
+  if(!wv.need.length)finishKnot();
+  else say(`Weave ${p.name} in, all the way down.`);
+}
+/* the example net lays its paths for you: the shortest walk along the dots from anything woven */
+function autoPath(p){
+  let K=nextChainKnot(null,p);while(K){for(const n of sidesOf(K,p))addSeg(K,n);K=nextChainKnot(K,p)}
+}
+function drawShapes(lw){
+  for(const p of people){if(!p.shape||p.state==='letgo'||p.state==='unreached')continue;
+    const active=cur===p&&action&&action.a==='shape',nextSg=active?p.shape.find(sg=>!p.shapeDone.includes(sg)):null;
+    for(const sg of p.shape){if(p.shapeDone&&p.shapeDone.includes(sg))continue;const [a,b]=sg;
+      cx.save();cx.setLineDash([3,3.5]);cx.strokeStyle='rgba(138,98,56,.55)';cx.lineWidth=1.3*lw;
+      cx.beginPath();cx.moveTo(a.x,a.y);cx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+2,b.x,b.y);cx.stroke();cx.restore()}
+    if(nextSg){cx.save();cx.setLineDash([4,3]);cx.strokeStyle=css('--green');cx.lineWidth=1.8*lw;for(const n of nextSg){cx.beginPath();cx.arc(n.x,n.y,REACH*.5,0,7);cx.stroke()}cx.restore()}}
+}
+function drawPathSegs(lw){for(const sg of pathSegs){if(sg.pts){layCord(sg.pts,'weave',sg.k,lw);continue}const mx=(sg.a.x+sg.b.x)/2+(rnd(sg.k)-.5)*2,my=(sg.a.y+sg.b.y)/2+1.5+rnd(sg.k+3)*1.5;
+  layCord([{x:sg.a.x,y:sg.a.y},{x:mx,y:my},{x:sg.b.x,y:sg.b.y}],'weave',sg.k,lw)}}
+function weaveUp(e){
+  const q=pt(e);
+  if(wv.step==='path'){if(drag){drag.path.push(q);const pts=drag.path,byHand=drag.cam;drag=null;layPath(pts,byHand)}return}
+  if(wv.step==='place'){
+    let k=null,bd=REACH*1.3;for(const n of knots)if(canPlace(n)){const d=Math.hypot(q.x-n.x,q.y-n.y);if(d<bd){bd=d;k=n}}
+    if(!k){say(`Click an empty knot to place ${wv.p.name}. Everyone needs their own patch of net, so they can't sit right next to someone else.`);return}
+    placePerson(k);return}
+  if(wv.step!=='tie'||!drag)return;
+  const path=drag.path;path.push(q);drag=null;
+  const P=wv.p.cell,near=(a,k)=>Math.hypot(a.x-pos(k).x,a.y-pos(k).y)<REACH*1.2;
+  const others=[YOU,...people.filter(o=>o!==wv.p).map(o=>o.cell)];
+  let other=null;
+  if(near(path[0],P))other=others.find(k=>near(path[path.length-1],k));
+  else if(near(path[path.length-1],P)){other=others.find(k=>near(path[0],k));if(other)path.reverse()}
+  if(!other){say(`Drag from ${wv.p.name}'s knot to yours`+(people.length>1?`, or to someone they know.`:'.'));return}
+  if(links.some(l=>(l.a===P&&l.b===other)||(l.b===P&&l.a===other))){say('Those two are already tied together.');return}
+  links.push({a:P,b:other,path});
+  const to=other===YOU?'you':other.p.name;
+  say(`${wv.p.name} is tied to ${to}.`+NL+(people.length>1?`Is ${wv.p.name} close to anyone else here? Tie another thread, or click Done tying.`:`Click Done tying when you're ready.`));
+  $('tiedBtn').disabled=false;
+}
+function weaveTied(){cur=null;action=null;target={...OVERVIEW};if(wv.p.feel)askFeel();else askLast()}
+/* how you last interacted decides how much of the tie is really holding:
+   in person keeps all four cords, a call two, a text one; social media is tape over the break */
+/* the kind of contact you last had shapes the next step, drawn as a dashed shape hanging below them:
+   a text is one strand, a call closes a diamond under them, time in person weaves on further down */
+const LAST=[{k:'in-person',shape:4},{k:'a call or video call',shape:2},{k:'a text or message',shape:1},{k:'social media',shape:1},{k:"I can't remember",shape:1}];
+const VERB={'in-person':n=>`See ${n}`,'a call or video call':n=>`Call ${n}`,'a text or message':n=>`Text ${n}`,'social media':n=>`Message ${n} directly`,"I can't remember":n=>`Reach out to ${n}`};
+const TONE={good:' and keep it going.',mixed:' and ask how they\u0027re really doing.',distant:', just to say hi.',tense:' and talk it through.','not sure':' and see where things stand.'};
+/* the next shape hangs from wherever the last one ended, so each follow-up weaves a little further down */
+function shapeFrom(p){
+  if(!p.shapeBase)return shapeFor(p);
+  const K=p.shapeBase,at=(dx,dy)=>knots.find(n=>n.x===K.x+dx&&n.y===K.y+dy),h=SP/2,want=(LAST.find(l=>l.k===p.last)||LAST[4]).shape,segs=[];
+  const DL=at(-h,h),DR=at(h,h),B=at(0,SP),add=(a,b)=>{if(a&&b&&!a.p&&!b.p&&!segExists(a,b)&&segs.length<want)segs.push([a,b])};
+  add(K,DL);add(K,DR);add(DL,B);add(DR,B);return segs;
+}
+function askFollowFeel(p,how,note){
+  cur=null;action=null;target={x:320,y:268,z:.88};$('mendBar').hidden=true;$('end').hidden=true;$('who').hidden=false;$('who').textContent=p.name;$('feel').hidden=false;
+  say(note+NL+'How did your last interaction feel?');
+  $('feels').innerHTML=FEELS.map((f,i)=>`<button class="choice feelc" data-i="${i}"><b>${f.k}</b></button>`).join('');
+  $('feels').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    p.feel=FEELS[+b.dataset.i].k;p.paths=[];applyFeel(p);
+    if(how==='light'){p.last='social media';const nb=p.cell.nb,fr=nb.map((n,i)=>({i,u:.5})).filter(t=>!p.paths.some(pp=>pp.hit===nb[t.i]));
+      if(fr.length){p.state='sticker';p.tapes=fr}else{p.tapes=[{i:nb.indexOf(nb.slice().sort((u,v)=>u.y-v.y||u.x-v.x)[0]),u:.5}]}}
+    if(how==='wove'&&p.shape&&p.shape.length){const ends=p.shape.flat();p.shapeBase=ends.reduce((a,n)=>n.y>a.y||(n.y===a.y&&Math.abs(n.x-p.cell.x)<Math.abs(a.x-p.cell.x))?n:a)}
+    p.shape=shapeFrom(p);p.shapeDone=[];p.shapeWoven=false;p.light=false;p.followedUp=true;p.collapsed=true;p.edited=false;p.todo=todoFor(p);noteStep(p,p.todo);
+    $('feel').hidden=true;$('who').hidden=true;mendBack(`You followed up with ${p.name}.`)}));
+}
+function shapeFor(p){
+  const P=p.cell,at=(dx,dy)=>knots.find(n=>n.x===P.x+dx&&n.y===P.y+dy),free=n=>n&&!n.p,h=SP/2;
+  const DL=at(-h,h),DR=at(h,h),B=at(0,SP),BL=at(-h,SP+h),BR=at(h,SP+h),want=(LAST.find(l=>l.k===p.last)||LAST[4]).shape,segs=[];
+  const add=(a,b)=>{if(free(a)&&free(b)&&segs.length<want)segs.push([a,b])};
+  add(DL,B);add(DR,B);add(B,BL);add(B,BR);
+  if(!segs.length){add(DR,B)}
+  return segs;
+}
+function applyLast(p,k){const L=LAST.find(l=>l.k===k)||LAST[4];p.last=L.k;p.shape=shapeFor(p);p.shapeDone=[];return L}
+const tieCord=(p,n,sag=2.5)=>{const a=[{x:p.cell.x,y:p.cell.y},{x:(p.cell.x+n.x)/2+1,y:(p.cell.y+n.y)/2+sag},{x:n.x,y:n.y}];a.hit=n;return a};
+function applyFeel(p){
+  const F=FEELS.find(f=>f.k===p.feel)||FEELS[4],nb=p.cell.nb;
+  if(!p.paths.length)p.paths=nb.map(n=>tieCord(p,n));
+  const keep=nb.slice().sort((a,b)=>a.y-b.y||a.x-b.x).slice(0,Math.max(0,nb.length-F.fray)); // the upper cords hold longest: they carry the weight
+  p.paths=p.paths.filter(pp=>keep.includes(pp.hit));p.tapes=null;p.drift=false;p.slack=!!F.slack;
+  if(p.slack)p.paths=p.paths.map(pp=>tieCord(p,pp.hit,9)); // not sure: everything holds, but loosely
+  p.state=p.paths.length>=nb.length?'weave':'open';
+}
+function askLast(){
+  const p=wv.p;wv.step='last';hideWeaveBars();$('feel').hidden=false;
+  say(`How did you interact with ${p.name} last?`);
+  $('feels').innerHTML=LAST.map((l,i)=>`<button class="choice feelc" data-i="${i}"><b>${l.k}</b></button>`).join('');
+  $('feels').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{applyLast(p,LAST[+b.dataset.i].k);wv.step='tie';askFeel()}));
+}
+const feelQ=p=>`How did your last interaction feel?`;
+function askFeel(pre){
+  if(wv.step!=='tie')return;
+  if(wv.p.feel){const p=wv.p;if(p.state==='unreached'){afterPerson(pre);return}applyLast(p,p.last);applyFeel(p);p.wovenAt=0;afterPerson(`${p.name} has a new place in your net.`);return} // moved, not new
+  wv.step='feel';hideWeaveBars();$('feel').hidden=false;
+  say((pre?pre+NL:'')+feelQ(wv.p));
+  $('feels').innerHTML=FEELS.map((f,i)=>`<button class="choice feelc" data-i="${i}"><b>${f.k}</b></button>`).join('');
+  $('feels').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const p=wv.p;p.feel=FEELS[+b.dataset.i].k;if(p.state!=='unreached')applyFeel(p);p.wovenAt=0;wv.qi++;
+    const frayed=p.state==='unreached'?`${p.name} is out of reach.`:'';
+    afterPerson(frayed)}));
+}
+$('enoughBtn').addEventListener('click',()=>finishWeave());
+/* five is the limit: the net names it when you reach it, and lets you move or swap anyone before mending */
+function afterPerson(pre){if(wv.out){finishWeave(pre);return}if(people.length>=MAX)showFull(pre);else askNext(false,pre)}
+function unplace(p){
+  p.cell.p=null;cords.forEach(c=>{if(c.pk===p)c.pk=null});links=links.filter(l=>l.a!==p.cell&&l.b!==p.cell);people.splice(people.indexOf(p),1);
+}
+function showFull(pre){
+  wv.step='full';hideWeaveBars();$('who').hidden=true;$('why').hidden=true;$('full').hidden=false;
+  say((pre?pre+NL:'')+`That's five. Your net can't hold everyone, so these are the people you chose.`+NL+`Want to move or swap anyone out before you finish?`);
+  $('fullList').innerHTML=people.map((p,i)=>`<div class="full-row"><span>${esc(p.name)}</span><button class="linkish" type="button" data-move="${i}">move</button><button class="linkish" type="button" data-swap="${i}">swap out</button></div>`).join('');
+  $('fullList').querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>{
+    const p=people[+b.dataset.move];unplace(p);
+    wv.p={name:p.name,rel:p.rel,note:p.note,why:p.why,feel:p.feel,last:p.last,raw:p.name};wv.step='place';
+    hideWeaveBars();$('who').hidden=false;$('who').textContent=p.name;showWhy(wv.p);
+    say(`Where does ${p.name} hang in your net now?`)}));
+  $('fullList').querySelectorAll('[data-swap]').forEach(b=>b.addEventListener('click',()=>{
+    const p=people[+b.dataset.swap];unplace(p);askNext(false,`${p.name} is out of your net.`);
+    say(`${p.name} is out of your net. Who would you put in their place?`)}));
+}
+$('startMend').addEventListener('click',()=>finishWeave());
+function finishWeave(pre){
+  hideWeaveBars();$('who').hidden=true;$('why').hidden=true;wv.step='done';$('status').classList.remove('long');
+  phase='mend';$('openLede').hidden=true;cur=null;action=null;
+  people.forEach(p=>{p.wovenAt=0});
+  {const kept=mendOrder.filter(p=>people.includes(p)),fresh=people.filter(p=>!kept.includes(p)).sort((a,b)=>b.cell.y-a.cell.y); // closest to your heart first; anyone added later joins at the end
+    mendOrder=kept.concat(fresh);fresh.forEach(p=>{p.todo=todoFor(p);p.done=false;noteStep(p,p.todo)})}
+  $('mend').classList.add('final');finishAll('');finalSay();renderMendList();
+}
+/* the mending list: one card per person, closest to your heart first. Each card shows where the relationship
+   stands, suggests a real-world step from how they seemed, and lets you mend it with the twine you have left */
+let mendOrder=[];
+const GIVE={emotional:n=>`Ask ${n} how they're really doing.`,practical:n=>`Offer to help ${n} with something.`,
+  advice:n=>`Tell ${n} how things went with what they helped you with.`,feedback:n=>`Thank ${n} for being honest with you.`};
+function noteStep(p,t){t=String(t||'').trim();p.steps=p.steps||[];if(t&&!p.steps.includes(t))p.steps.push(t)}
+/* the next step is built from what you've told the net about them: the support they give you (what to give back),
+   how your last interaction felt (how to go about it), how you usually reach them (where it happens),
+   and, if you've added them, their birthday and your latest note */
+const ACT={
+  emotional:{good:'tell them what they mean to you',mixed:'ask how they\'re really doing',distant:'send them something that made you think of them',
+    tense:'check in gently, and listen more than you talk','not sure':'ask how they\'ve been, and really listen'},
+  practical:{good:'return the favor and help them with something',mixed:'offer a hand with something on their plate',distant:'ask if there\'s anything they need help with',
+    tense:'do something small and useful for them, no strings attached','not sure':'ask what\'s keeping them busy, and offer to help'},
+  advice:{good:'tell them how their advice worked out',mixed:'ask for their take on something you\'re figuring out',distant:'share an update on what they once helped you with',
+    tense:'thank them for their advice, even the advice you didn\'t take','not sure':'ask what they\'d do in your shoes right now'},
+  feedback:{good:'thank them for always being honest with you',mixed:'ask for their honest take on something',distant:'let them know their honesty still matters to you',
+    tense:'talk it through, and hear them out','not sure':'ask what they really think about how you\'ve been'}};
+const capFirst=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function whoFor(p){return p.rel&&p.rel.toLowerCase()!==p.name.toLowerCase()?`your ${p.rel} ${p.name}`:p.name}
+function daysToBirthday(iso){if(!iso)return null;const [,m,d]=iso.split('-').map(Number),t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  let nx=new Date(t.getFullYear(),m-1,d);if(nx<today)nx=new Date(t.getFullYear()+1,m-1,d);return Math.round((nx-today)/864e5)}
+function todoFor(p){
+  const n=p.name,who=whoFor(p),info=p.info||{},like=(info.likes||'').split(',')[0].trim(),note=(p.notes||[])[0];
+  const bd=daysToBirthday(info.birthday);
+  if(bd!==null&&bd<=30)return `${n}'s birthday is ${bd===0?'today':bd===1?'tomorrow':`in ${bd} days`}. Plan something they'd love${like?`, maybe something with ${like}`:''}.`;
+  if(note){const t=note.text.length>48?note.text.slice(0,46).trim()+'…':note.text;return `Follow up with ${n} about “${t}”.`}
+  const act=(ACT[p.support&&p.support[0]]||ACT.emotional)[p.feel]||ACT.emotional['not sure'];
+  const extra=like?` Bring up ${like}.`:'';
+  switch(p.last){
+    case 'in-person':return `Next time you see ${who}, ${act}.`+extra;
+    case 'a call or video call':return `On your next call with ${who}, ${act}.`+extra;
+    case 'a text or message':return `Text ${who} and ${act}.`+extra;
+    case 'social media':return `Send ${who} a message, and ${act}.`+extra;
+    default:return `Reach out to ${who}, and ${act}.`+extra;
+  }
+}
+const ICON={
+  held:'<svg class="micon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#c99b62" stroke="#33313b" stroke-width="1.3"/><path d="M5.5 10.6q6.5-2.6 13 0M5.5 13.6q6.5-2.6 13 0" fill="none" stroke="#8a6238" stroke-width="1.4"/></svg>',
+  frayed:'<svg class="micon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#c99b62" stroke="#33313b" stroke-width="1.3"/><path d="M4 4l3 3M5 2.6l1.6 3.4M20 4l-3 3M19 2.6l-1.6 3.4M4 20l3-3M2.6 19l3.4-1.6M20 20l-3-3M21.4 19l-3.4-1.6" stroke="#8a6238" stroke-width="1.2" stroke-linecap="round"/></svg>',
+  drift:'<svg class="micon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="#77727f" stroke-width="1.4" stroke-dasharray="2.5 2.5"/></svg>',
+  taped:'<svg class="micon" viewBox="0 0 24 24"><g transform="rotate(-20 12 12)"><rect x="2" y="8" width="20" height="8" fill="#2a6fd6" stroke="#33313b" stroke-width="1"/><circle cx="7.5" cy="12" r="1.6" fill="#ffc2d6"/><circle cx="16.5" cy="12" r="1.6" fill="#ffc2d6"/></g></svg>',
+  letgo:'<svg class="micon" viewBox="0 0 24 24"><g fill="none" stroke="#77727f" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9 15L18 4M15 15L6 4"/></g></svg>',
+  reach:'<svg class="micon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="#77727f" stroke-width="1.4" stroke-dasharray="1 3" stroke-linecap="round"/></svg>'};
+function statusOf(p){
+  if(p.state==='unreached')return['reach','out of reach'];
+  if(p.state==='letgo')return['letgo',p.untied?'let go, gently':'cut loose'];
+  if(p.state==='sticker')return['taped',''];
+  if(p.state==='weave')return['held',p.followedUp?'you recently followed up':''];
+  const n=p.paths.length,of=p.cell.nb.length;
+  if(p.drift)return['drift','drifting'];
+  return['frayed',p.followedUp?'you recently followed up':''];
+}
+const hangsBelow=p=>people.filter(o=>o!==p&&o.state!=='letgo'&&o.cell.x===p.cell.x&&o.cell.y>p.cell.y);
+function finalSay(note){say(note||'')}
+const ARROW_UP='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fffaf1" stroke="#33313b" stroke-width="1.4" filter="url(#wobble)"/><path d="M7.5 13.5 L12 8.5 L16.5 13.5" fill="none" stroke="#33313b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW_DOWN='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fffaf1" stroke="#33313b" stroke-width="1.4" filter="url(#wobble)"/><path d="M7.5 10.5 L12 15.5 L16.5 10.5" fill="none" stroke="#33313b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEV_DOWN='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 8 L10 13 L15 8" fill="none" stroke="#33313b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEV_UP='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 12 L10 7 L15 12" fill="none" stroke="#33313b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderMendList(){
+  $('mendList').innerHTML=mendOrder.map((p,i)=>{const [st,label]=statusOf(p),open=st==='frayed'||st==='drift'||st==='taped',lo=p.showLetGo,bl=hangsBelow(p);
+    return `<li class="mitem ${st}${p.done?' done':''}${p.collapsed?' collapsed':''}" data-i="${i}">
+    <div class="mtop"><span class="mname">${esc(p.name)}</span><span class="mstate">${label}</span>
+      <span class="mmove"><button class="linkish" type="button" data-notes="${i}">notes</button>${p.followedUp?`<button class="mtoggle" type="button" data-tog="${i}" aria-expanded="${!p.collapsed}" aria-label="${p.collapsed?'Show':'Hide'} ${esc(p.name)}">${p.collapsed?CHEV_DOWN:CHEV_UP}</button>`:''}</span></div>
+    <div class="marrows">${i>0?`<button class="marrow" type="button" data-up="${i}" aria-label="Move ${esc(p.name)} up">${ARROW_UP}</button>`:''}${i<mendOrder.length-1?`<button class="marrow" type="button" data-down="${i}" aria-label="Move ${esc(p.name)} down">${ARROW_DOWN}</button>`:''}</div>
+    <p class="mlabel">next step</p>
+    <textarea class="mtext" rows="1" data-t="${i}" aria-label="What you'll do for ${esc(p.name)}">${esc(p.todo)}</textarea>
+    ${p.slipped&&p.state!=='letgo'?`<p class="mstate">slipped when you cut ${esc(p.slipped)} loose</p>`:''}
+    <div class="mfeel"><span>your last interaction was</span><select data-f="${i}" aria-label="How ${esc(p.name)} seems now">${FEELS.map(f=>`<option${f.k===p.feel?' selected':''}>${f.k}</option>`).join('')}</select></div>
+    ${st==='letgo'||st==='reach'?'':`<p class="mlabel">Did you follow through?</p><div class="mact">${lo?`<button type="button" data-untie="${i}">untie gently</button><button type="button" data-cut="${i}">cut</button><button type="button" data-lo="${i}">keep them</button>
+        <p class="why">Untie: unpick each knot, most of your twine comes back, no one else falls. Cut: quick, a hole stays${bl.length?`, and ${bl.map(o=>esc(o.name)).join(' and ')} slip${bl.length===1?'s':''}`:''}.</p>`
+      :`${p.shape&&p.shape.length&&!p.shapeWoven?`<button class="primary" type="button" data-shape="${i}" data-tip="You followed through for real. Weave the dashed cords under ${esc(p.name)} into your net.">Wove it in</button>`:''}${st!=='taped'&&!p.light?`<button class="tape" type="button" data-tape="${i}" data-tip="You stayed in touch lightly, like a like, a comment or a quick reply. A strip of tape goes on the net.">Kept it light</button>`:''}<button type="button" data-lo="${i}" data-tip="You're letting this relationship go. Next you choose to untie it gently or cut it.">Let go</button>`}</div>`}</li>`}).join('');
+  const L=$('mendList'),on=(sel,fn)=>L.querySelectorAll(sel).forEach(b=>b.addEventListener(b.tagName==='BUTTON'?'click':b.type==='checkbox'||b.tagName==='SELECT'?'change':'input',()=>fn(b)));
+  on('[data-up]',b=>{const i=+b.dataset.up;[mendOrder[i-1],mendOrder[i]]=[mendOrder[i],mendOrder[i-1]];renderMendList()});
+  on('[data-down]',b=>{const i=+b.dataset.down;[mendOrder[i+1],mendOrder[i]]=[mendOrder[i],mendOrder[i+1]];renderMendList()});
+  const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};L.querySelectorAll('.mtext').forEach(fit);
+  on('[data-t]',t=>{const p=mendOrder[+t.dataset.t];p.todo=t.value;p.edited=true;fit(t)});
+  L.querySelectorAll('[data-t]').forEach(t=>t.addEventListener('change',()=>noteStep(mendOrder[+t.dataset.t],t.value)));
+  on('[data-f]',sel=>{const p=mendOrder[+sel.dataset.f];p.feel=sel.value;if(!p.edited){p.todo=todoFor(p);noteStep(p,p.todo)}renderMendList()});
+  on('[data-shape]',b=>mendStart(mendOrder[+b.dataset.shape],'shape'));
+  on('[data-tog]',b=>{const p=mendOrder[+b.dataset.tog];p.collapsed=!p.collapsed;renderMendList()});
+  on('[data-notes]',b=>openNotes(mendOrder[+b.dataset.notes]));
+  on('[data-d]',c=>{mendOrder[+c.dataset.d].done=c.checked;c.closest('.mitem').classList.toggle('done',c.checked)});
+  on('[data-tie]',b=>mendStart(mendOrder[+b.dataset.tie],'tie'));
+  on('[data-tape]',b=>{const p=mendOrder[+b.dataset.tape],nb=p.cell.nb,frayed=nb.map((n,i)=>({i,u:.5})).filter(t=>!p.paths.some(pp=>pp.hit===nb[t.i]));p.drift=false;p.light=true;
+    if(frayed.length){p.state='sticker';p.tapes=frayed}else{const top=nb.indexOf(nb.slice().sort((u,v)=>u.y-v.y||u.x-v.x)[0]);p.tapes=[{i:top,u:.5}]}
+    askFollowFeel(p,'light',`You kept it light with ${p.name}.`)});
+  on('[data-leave]',b=>{const p=mendOrder[+b.dataset.leave];p.drift=true;finalSay(`You left things with ${p.name} as they are. They start to drift.`);renderMendList()});
+  on('[data-lo]',b=>{const p=mendOrder[+b.dataset.lo];p.showLetGo=!p.showLetGo;renderMendList()});
+  on('[data-untie]',b=>mendStart(mendOrder[+b.dataset.untie],'untie'));
+  on('[data-cut]',b=>mendStart(mendOrder[+b.dataset.cut],'cut'));
+}
+/* mending by hand: zoom in, then tie as many cords as you mean to (1 a text, 2 a call, all 4 hanging out),
+   or unpick / cut every cord to let them go */
+function mendStart(p,kind){
+  cur=p;p.showLetGo=false;$('end').hidden=true;$('mendBar').hidden=false;$('who').hidden=false;$('who').textContent=p.name;target={x:p.cell.x,y:p.cell.y+8,z:ZOOM};
+  if(kind==='tie'){if(p.state==='sticker')p.state='open';action={a:'weave',n:p.cell.nb.length,t:null,mend:true,k0:p.paths.length};$('tieCount').textContent='';$('mendDone').textContent='Done';
+    say(`Re-tie the frayed cords with ${p.name}, as many as you mean to, then click Done.`)}
+  else if(kind==='shape'){action={a:'shape',t:null};const sg=p.shape.find(g=>!p.shapeDone.includes(g))||p.shape[0];target={x:(sg[0].x+sg[1].x)/2,y:(sg[0].y+sg[1].y)/2,z:ZOOM};$('tieCount').textContent='';$('mendDone').textContent='Done';
+    say(`Weave the next step with ${p.name}, all the way down.`)}
+  else{action={a:'cut',kind,n:p.cell.nb.length,t:null};p.cuts=[];$('tieCount').textContent='';$('mendDone').textContent='Keep them';
+    say(kind==='untie'?`Untie ${p.name} gently: drag across each cord to unpick it, one knot at a time.`:`Cut ${p.name} loose: drag across each cord.`)}
+}
+function mendTick(){
+  const p=cur,k=p.paths.length-action.k0;
+  if(p.paths.length>=p.cell.nb.length){mendDone();return}
+  $('tieCount').textContent=`${k} ${k===1?'cord':'cords'} re-tied`;
+  say(`Tie more, or click Done.`);
+}
+function mendBack(note){cur=null;action=null;target={x:320,y:268,z:.88};$('mendBar').hidden=true;$('who').hidden=true;$('end').hidden=false;updateTop();finalSay(note);renderMendList()}
+function mendDone(){
+  const p=cur;
+  if(action&&action.a==='shape'){if(p.shapeWoven)askFollowFeel(p,'wove',`You wove the next step with ${p.name}.`);else mendBack('');return}
+  if(action&&action.a==='cut'){p.cuts=[];if(p.paths)p.state=p.paths.length>=p.cell.nb.length?'weave':p.state;mendBack();return} // changed your mind
+  const k=p.paths.length-action.k0,all=p.paths.length>=p.cell.nb.length;
+  if(k<=0){if(p.tapes&&p.tapes.length)p.state='sticker';mendBack();return}
+  p.tapes=p.tapes?p.tapes.filter(t=>!p.paths.some(pp=>pp.hit===p.cell.nb[t.i])):null;if(p.tapes&&!p.tapes.length)p.tapes=null;
+  p.state=all?'weave':'open';p.drift=false;p.slack=false;
+  mendBack(`You re-tied ${k} ${k===1?'cord':'cords'} with ${p.name}.`);
+}
+$('mendDone').addEventListener('click',mendDone);
+function letGoDone(){
+  const p=cur,untie=action.kind==='untie',back=Math.round((p.cm||0)*(untie?.75:.25));p.state='letgo';p.untied=untie;p.tapes=null;p.paths=[];twine+=back;
+  let note;
+  if(untie){ // unpick their own strand too, unless someone below still hangs from it
+    if(!hangsBelow(p).length){for(let i=pathSegs.length-1;i>=0;i--)if(pathSegs[i].owner===p)pathSegs.splice(i,1);pathKnots.clear();pathSegs.forEach(sg=>{pathKnots.add(sg.a);pathKnots.add(sg.b)})}
+    p.todo=`Let ${p.name} go, gently.`;note=`You let go of ${p.name} gently, and get ${HRS(back)} of twine back.`}
+  else{const bl=hangsBelow(p);bl.forEach(o=>o.slipped=p.name);p.todo=`You cut ${p.name} loose.`;
+    note=`You cut ${p.name} loose. You only get ${HRS(back)} of twine back, and there's a hole where they were.`+(bl.length?` ${bl.map(o=>o.name).join(' and ')} slip${bl.length===1?'s':''}.`:'')}
+  mendBack(note);
+}
+/* notes on each person: what they like and don't, their birthday, and dated notes on your time together.
+   A reminder is saved as a calendar file, so it arrives from your own calendar, even when this page is closed. */
+const pad=n=>String(n).padStart(2,'0');
+const isoDay=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const niceDay=iso=>{if(!iso)return'';const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})};
+function saveFile(name,text,type){
+  if(saver){saver.save({filename:name,data:text}).catch(()=>{});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function reminderIcs(p,day,time,repeat,text){
+  const e=t=>String(t).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n'),now=new Date();
+  const stamp=`${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
+  const start=day.replace(/-/g,'')+'T'+time.replace(':','')+'00',title=`Check in with ${p.name}`;
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Net Work//EN','BEGIN:VEVENT',`UID:${stamp}-${Math.random().toString(36).slice(2)}@net-work`,`DTSTAMP:${stamp}`,
+    `DTSTART:${start}`,'DURATION:PT15M',`SUMMARY:${e(title)}`,`DESCRIPTION:${e(text)}`,...(repeat?[`RRULE:FREQ=${repeat}`]:[]),
+    'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY',`DESCRIPTION:${e(title)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
+}
+function openNotes(p){
+  p.info=p.info||{birthday:'',likes:'',dislikes:'',other:''};p.notes=p.notes||[];
+  const bump=keep=>{if(p.edited||!mendOrder.includes(p))return;p.todo=todoFor(p);if(keep)noteStep(p,p.todo);renderMendList()}; // what you add here can change their next step
+  const d=$('noteDlg'),today=new Date(),later=new Date(today.getFullYear(),today.getMonth(),today.getDate()+7);
+  const draw=()=>{
+    d.innerHTML=`<div class="note-card"><button class="note-x" type="button" aria-label="Close" data-x>×</button><div class="note-body">
+      <h3 class="note-h">${esc(p.name)}</h3>
+      <div class="note-sec"><p class="note-sub">about them</p>
+        <label>birthday<input type="date" data-k="birthday" value="${esc(p.info.birthday)}"></label>
+        <div class="note-row"><label>likes<input type="text" data-k="likes" value="${esc(p.info.likes)}" placeholder="coffee, hiking, bad puns"></label>
+        <label>dislikes<input type="text" data-k="dislikes" value="${esc(p.info.dislikes)}" placeholder="cilantro, early mornings"></label></div>
+        </div>
+      <div class="note-sec"><p class="note-sub">notes</p>
+        ${p.notes.length?`<ol class="note-list">${p.notes.map((n,i)=>`<li><span class="note-date">${esc(niceDay(n.date))}</span><span>${esc(n.text)}</span><button class="linkish" type="button" data-del="${i}">remove</button></li>`).join('')}</ol>`:'<p class="note-empty">Nothing yet. Add what you talked about, how it went, or anything else to remember.</p>'}
+        <div class="note-row"><input type="date" id="nDate" value="${isoDay(today)}" aria-label="Date of this note" style="flex:0 1 170px"><textarea id="nText" rows="2" placeholder="what you talked about, their dog's name, what they're going through" aria-label="Note"></textarea></div>
+        <button class="note-btn" type="button" id="nAdd">add note</button></div>
+      <div class="note-sec"><p class="note-sub">remind me</p>
+        <select id="rText" aria-label="What to do"><option value="" selected></option><option value="${esc(`Wish ${p.name} a happy birthday.`)}">${esc(p.name)}'s Birthday</option>${(p.steps||[]).length?`<optgroup label="suggested for ${esc(p.name)}">${p.steps.map(t=>`<option>${esc(t)}</option>`).join('')}</optgroup>`:''}<optgroup label="other ideas">${Object.values(GIVE).map(g=>g(p.name)).filter(t=>!(p.steps||[]).includes(t)).map(t=>`<option>${esc(t)}</option>`).join('')}</optgroup></select>
+        <div class="note-row"><input type="date" id="rDate" value="${isoDay(later)}" aria-label="Reminder date"><input type="time" id="rTime" value="18:00" aria-label="Reminder time">
+          <select id="rRep" aria-label="Repeat"><option value="">once</option><option value="WEEKLY">every week</option><option value="MONTHLY">every month</option><option value="YEARLY">every year</option></select></div>
+        <button class="note-btn" type="button" id="rAdd">add to my calendar</button>
+        <p class="note-hint" id="rHint">This saves a calendar file. Open it to add the reminder to your calendar app.</p></div></div></div>`;
+    d.querySelector('[data-x]').addEventListener('click',()=>d.close());
+    d.querySelectorAll('[data-k]').forEach(el=>{el.addEventListener('input',()=>{p.info[el.dataset.k]=el.value;bump(false)});el.addEventListener('change',()=>bump(true))});
+    d.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{p.notes.splice(+b.dataset.del,1);bump(true);draw()}));
+    d.querySelector('#nAdd').addEventListener('click',()=>{const t=d.querySelector('#nText').value.trim();if(!t){d.querySelector('#nText').focus();return}
+      p.notes.push({date:d.querySelector('#nDate').value||isoDay(new Date()),text:t});p.notes.sort((a,b)=>b.date.localeCompare(a.date));bump(true);draw()});
+    d.querySelector('#rText').addEventListener('change',e=>{
+      if(e.target.value!==`Wish ${p.name} a happy birthday.`)return;
+      d.querySelector('#rRep').value='YEARLY';
+      if(p.info.birthday){const [,m,dd]=p.info.birthday.split('-').map(Number),t=new Date();let nx=new Date(t.getFullYear(),m-1,dd);if(nx<new Date(t.getFullYear(),t.getMonth(),t.getDate()))nx=new Date(t.getFullYear()+1,m-1,dd);
+        d.querySelector('#rDate').value=isoDay(nx);d.querySelector('#rTime').value='09:00'}
+      else{const h=d.querySelector('#rHint');h.className='note-hint';h.textContent='Add their birthday above, and the reminder will land on it every year.'}});
+    d.querySelector('#rAdd').addEventListener('click',()=>{const day=d.querySelector('#rDate').value,time=d.querySelector('#rTime').value||'18:00';
+      if(!d.querySelector('#rText').value){d.querySelector('#rText').focus();return}
+      if(!day){d.querySelector('#rDate').focus();return}
+      saveFile(`check-in-with-${p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.ics`,reminderIcs(p,day,time,d.querySelector('#rRep').value,d.querySelector('#rText').value),'text/calendar');
+      const h=d.querySelector('#rHint');h.className='note-done';h.textContent=`Saved. Open the file to add it to your calendar, for ${niceDay(day)}.`});
+  };
+  draw();if(!d.open)d.showModal();
+}
+/* add someone later: back to the start of weaving, with your net and your twine as they are */
+$('addMore').addEventListener('click',()=>{
+  ended=false;endAt=0;phase='weave';cur=null;action=null;target={...OVERVIEW};wv.out=false;
+  $('mend').classList.remove('final');$('end').hidden=true;window.scrollTo(0,0);
+  if(people.length>=MAX){showFull('');return}
+  askNext(false,'');say('Who else holds your life together?');
+});
+/* take the list home: through the artifact's save prompt on claude.ai, or a plain download anywhere else */
+let saver=null;try{if(window.claude&&window.claude.use)Promise.resolve(window.claude.use('downloads')).then(x=>saver=x,()=>{})}catch(_){}
+$('saveList').addEventListener('click',()=>{
+  const N=String.fromCharCode(10),text='My mending list'+N+N+mendOrder.map(p=>{const i=p.info||{},lines=[`[ ] ${p.todo}`];
+    if(i.birthday)lines.push(`    birthday: ${niceDay(i.birthday)}`);if(i.likes)lines.push(`    likes: ${i.likes}`);if(i.dislikes)lines.push(`    dislikes: ${i.dislikes}`);
+    for(const n of (p.notes||[]))lines.push(`    ${niceDay(n.date)}: ${n.text}`);return lines.join(N)}).join(N+N)+N;
+  if(saver){saver.save({filename:'my-mending-list.txt',data:text}).catch(()=>{});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download='my-mending-list.txt';document.body.appendChild(a);a.click();a.remove();
+});
+/* a quick example, for demos */
+const EXAMPLES=["my sister Mia, we haven't talked since summer","Sam, my best friend since middle school","Mom","my roommate Riley","Jordan, my mentor from my first job","my cousin Alex"];
+$('exampleBtn').addEventListener('click',()=>{
+  const used=new Set(people.map(p=>p.name.toLowerCase())),pick=EXAMPLES.find(t=>!used.has(parseEntry(t).name.toLowerCase())&&t!==$('addIn').value)||EXAMPLES[0];
+  $('addIn').value=pick;$('addIn').focus();
+});
+function youKnot(k,lw){
+  cx.beginPath();cx.arc(k.x,k.y,6.4,0,7);cx.fillStyle='#fffaf1';cx.fill();cx.strokeStyle=TW.ink;cx.lineWidth=1.4*lw;cx.stroke();
+  cx.beginPath();cx.arc(k.x,k.y,2.2,0,7);cx.fillStyle=TW.ink;cx.fill();
+}
+/* the threads you drew between people: red, a little slack, over the mesh */
+function redThread(pts,lw,alpha=1){
+  if(pts.length<2)return;cx.save();cx.globalAlpha=alpha;cx.lineCap='round';cx.lineJoin='round';
+  smoothPath(pts);cx.strokeStyle=TW.ink;cx.lineWidth=2.6*lw;cx.stroke();
+  smoothPath(pts);cx.strokeStyle=css('--red');cx.lineWidth=1.5*lw;cx.stroke();cx.restore();
+}
+function drawLinks(lw){
+  for(const l of links){
+    const pa=l.a.p,pb=l.b.p;if((pa&&pa.state==='letgo')||(pb&&pb.state==='letgo'))continue;
+    const pts=l.path.slice();pts[0]=pos(l.a);pts[pts.length-1]=pos(l.b);
+    redThread(pts,lw,endAt?Math.max(.5,1-.5*Math.min(1,(now()-endAt)/1500)):1);
+  }
+}
+function weaveOverlay(lw,ink){
+  if(phase!=='weave'||!wv)return;
+  if(wv.step==='path'&&wv.pk){const K=wv.pk;cx.save();cx.strokeStyle=css('--green');cx.setLineDash([3,3]);cx.lineWidth=1.3*lw;
+    const n=(wv.need||[])[0];if(n){cx.setLineDash([4,3]);cx.lineWidth=1.8*lw;for(const q of [K,n]){cx.beginPath();cx.arc(q.x,q.y,REACH*.5,0,7);cx.stroke()}} // the two ends of the next cord: the knot you tie from, and the dot you tie to
+    cx.restore();
+    if(drag)layCord(drag.path,'weave',0,lw,.75)}
+  if(wv.step==='place'&&MODE==='grow'){cx.save();cx.fillStyle=css('--green');cx.globalAlpha=.6;for(const n of knots)if(canPlace(n)){cx.beginPath();cx.arc(n.x,n.y,2.6,0,7);cx.fill()}cx.restore()} // where the net can grow next
+  if(wv.step==='place'&&hoverPt){
+    fillZone(zoneOf(hoverPt),.2);
+    let k=null,bd=REACH*1.3;for(const n of knots)if(canPlace(n)){const d=Math.hypot(hoverPt.x-n.x,hoverPt.y-n.y);if(d<bd){bd=d;k=n}}
+    if(k){cx.setLineDash([4,3]);cx.strokeStyle=css('--green');cx.lineWidth=1.6*lw;cx.beginPath();cx.arc(k.x,k.y,REACH*.55,0,7);cx.stroke();cx.setLineDash([])}
+    const x=k?k.x:hoverPt.x,y=k?k.y:hoverPt.y;knot(x,y,4.4,lw);
+    cx.font='24px "Gaegu", cursive';cx.textAlign='center';const tw=cx.measureText(wv.p.name).width+16;
+    cx.beginPath();cx.moveTo(x,y+4);cx.lineTo(x,y+14);cx.strokeStyle=ink;cx.lineWidth=.9;cx.stroke();
+    cx.beginPath();cx.roundRect?cx.roundRect(x-tw/2,y+14,tw,24,9):cx.rect(x-tw/2,y+14,tw,24);cx.fillStyle=css('--blue');cx.fill();cx.strokeStyle=ink;cx.lineWidth=1;cx.stroke();
+    cx.fillStyle='#fff';cx.fillText(wv.p.name,x,y+32);
+  }
+  if(false){ // tying now happens close up, cord by cord
+    cx.setLineDash([4,3]);cx.strokeStyle=css('--green');cx.lineWidth=1.6*lw;
+    for(const k of [YOU,...people.filter(o=>o!==wv.p).map(o=>o.cell)]){const P=pos(k);cx.beginPath();cx.arc(P.x,P.y,REACH*.6,0,7);cx.stroke()}
+    cx.setLineDash([]);
+    if(drag)redThread(drag.path,lw,.8);
+  }
+}
+
+startWeave();
 
 /* ---------- loop ---------- */
-window.__mode=()=>cur&&action?action.a:null; // lets the hand-tracking script know what you're doing
 (function loop(){if(!$('mend').hidden){tick();draw()}requestAnimationFrame(loop)})();
+window.__mode=()=>{ // place: pinch and let go on a dot; weave: the two-handed tie
+  if(phase==='mend'&&cur&&action)return action.a==='cut'?'place':'weave'; // cutting or unpicking: pinch and let go on a cord
+  if(phase!=='weave'||!wv)return null;
+  if(wv.step==='place')return 'place';
+  if(wv.step==='path'||(wv.step==='tie'&&cur&&action))return 'weave';
+  return null};
 })();
 </script>
 <script type="module">
-/* Camera tying with two hands. Re-tie: pinch the person's knot with one hand and a circled knot with the other,
+/* Camera weaving with two hands. Tie a cord: pinch the knot you're on with one hand and a circled dot with the other,
    then bring your hands together until they touch; the cord follows both hands' paths.
-   Tape: pinch and release on a broken cord with either hand. Video never leaves the browser. */
+   Place someone: pinch and let go on a dot with either hand. Video never leaves the browser. */
 const $=id=>document.getElementById(id);
 const cv=$('cv'),hand=$('hand'),hx=hand.getContext('2d'),vid=$('vid'),note=$('camNote'),btn=$('camBtn');
 let landmarker=null,stream=null,running=false,lastT=-1,H=[],tieLock=false;
@@ -821,22 +1511,23 @@ const STEPS=[
   {say:'Let go: open both hands.',done:()=>H.length>=2&&!H[0].pinched&&!H[1].pinched},
   {say:'Now pinch again, with each hand on a practice knot.',done:()=>H.length>=2&&H.every(h=>h.pinched&&KNOTS.some(k=>Math.hypot(h.pos.x-k.x,h.pos.y-k.y)<.09))},
   {say:'Keep pinching and bring your hands together until they touch.',done:()=>H.length>=2&&H[0].pinched&&H[1].pinched&&Math.hypot(H[0].pos.x-H[1].pos.x,H[0].pos.y-H[1].pos.y)<TOUCH},
-  {say:'That’s a knot. Open your hands, and you’re ready.',done:()=>H.every(h=>!h.pinched)},
+  {say:'That\u0027s a knot. Open your hands, and you\u0027re ready.',done:()=>H.every(h=>!h.pinched)},
 ];
 const KNOTS=[{x:.2,y:.5},{x:.8,y:.5}];
 let practice=null; // {step, tied, doneAt}
+$('camHide').addEventListener('click',()=>{const w=$('camWin'),min=w.classList.toggle('min');$('camHide').textContent=min?'show camera':'hide camera'});
 function startPractice(){practice={step:0,tied:false};$('practiceBtn').hidden=true;$('skipPractice').hidden=false}
-function endPractice(){practice=null;$('skipPractice').hidden=true;$('practiceBtn').hidden=!running}
+function endPractice(){practice=null;window.__afterPractice&&window.__afterPractice();$('skipPractice').hidden=true;$('practiceBtn').hidden=!running}
 $('practiceBtn').addEventListener('click',startPractice);
 $('skipPractice').addEventListener('click',endPractice);
 function practiceTick(){
   const st=STEPS[practice.step];note.textContent='';
   if(practice.step===4&&st.done())practice.tied=true;
-  if(st.done()){practice.step++;if(practice.step>=STEPS.length){note.textContent='Nice. Choose Re-tie or Tape below to start.';endPractice()}}
+  if(st.done()){practice.step++;if(practice.step>=STEPS.length){note.textContent='Nice. You\u0027re ready to weave.';endPractice()}}
 }
 const PIN_ON=.38,PIN_OFF=.6,TOUCH=.07; // pinch thresholds (relative to hand size); how close counts as touching
-const HELP={weave:'',
-  sticker:'Pinch and release on a broken cord to tape it.',none:''};
+const HELP={weave:'Pinch the knot and a circled dot, one with each hand, then bring your hands together.',
+  place:'Pinch and let go on a dot to hang them there.',none:''};
 btn.addEventListener('click',async()=>{
   if(running){stop();return}
   btn.disabled=true;note.textContent='Starting the camera…';
@@ -849,19 +1540,19 @@ btn.addEventListener('click',async()=>{
       const fs=await v.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
       landmarker=await v.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:2});
     }
-    running=true;window.__handOn=true;btn.innerHTML='<span>Stop the camera</span>';startPractice();
+    running=true;window.__handOn=true;$('camWin').hidden=false;$('camHide').hidden=false;btn.className='pill-btn';btn.innerHTML='<span>stop the camera</span>';startPractice();
     requestAnimationFrame(tick);
   }catch(err){
-    note.textContent=err&&err.name==='NotAllowedError'?'The camera was blocked. Allow it in the browser’s address bar, then try again.':'The camera or hand tracking could not start here. Open this file in Chrome on a laptop with a webcam.';
-    stop(false);
+    note.textContent=err&&err.name==='NotAllowedError'?'The camera was blocked. Allow it in the browser\u0027s address bar, then try again.':'The camera or hand tracking could not start here. Open this file in Chrome on a laptop with a webcam.';
+    stop(false);window.__afterPractice&&window.__afterPractice(); // no camera: carry on with the mouse
   }finally{btn.disabled=false}
 });
-function stop(resetNote=true){running=false;window.__handOn=false;practice=null;$('practiceBtn').hidden=true;$('skipPractice').hidden=true;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
-  H.forEach((h,i)=>{if(h.pinched&&h.down)fire('pointerup',h.pos,77+i)});H=[];hx.clearRect(0,0,hand.width,hand.height);btn.innerHTML='<span>Tie with your hands on camera</span><small>(uses your webcam)</small>';if(resetNote)note.textContent=''}
+function stop(resetNote=true){running=false;window.__handOn=false;$('camWin').hidden=true;$('camHide').hidden=true;btn.className='btn ghost';$('camWin').classList.remove('min');$('camHide').textContent='hide camera';practice=null;$('practiceBtn').hidden=true;$('skipPractice').hidden=true;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
+  H.forEach((h,i)=>{if(h.pinched&&h.down)fire('pointerup',h.pos,77+i)});H=[];hx.clearRect(0,0,hand.width,hand.height);btn.innerHTML='<span>Weave with your hands</span><small>(uses your webcam)</small>';if(resetNote)note.textContent=''}
 function fire(type,p,id=77){const r=cv.getBoundingClientRect();
   cv.dispatchEvent(new PointerEvent(type,{clientX:r.left+p.x*r.width,clientY:r.top+p.y*r.height,pointerId:id,pointerType:'pen',bubbles:true,isPrimary:id===77}))}
 const map=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a)));
-const mode=()=>{const m=window.__mode&&window.__mode();return m==='weave'||m==='sticker'?m:'none'};
+const mode=()=>{const m=window.__mode&&window.__mode();return m==='weave'||m==='place'?m:'none'};
 /* keep each hand's identity from frame to frame by matching to the nearest hand seen last frame */
 function track(found){
   const next=[];
@@ -888,13 +1579,13 @@ function tick(){
       else if(h.pinched&&h.d>PIN_OFF){h.pinched=false}
       if(h.pinched)h.trail.push({...h.pos});
       if(practice)return;
-      if(m==='sticker'){ // one hand: pinch to pick up the tape, release on a cord to stick it
+      if(m==='place'){ // one hand: pinch, then let go on the dot where they hang
         if(!was&&h.pinched){fire('pointerdown',h.pos,77+i);h.down=true}
         else if(was&&!h.pinched&&h.down){fire('pointerup',h.pos,77+i);h.down=false}
       }
     });
     if(practice)practiceTick();
-    else if(H[0])fire('pointermove',H[0].pos,90); // lets the flat tape follow the hand
+    else if(H[0])fire('pointermove',H[0].pos,90); // lets the person you're placing follow the hand
     if(m==='weave'){
       const both=H.length>=2&&H[0].pinched&&H[1].pinched;
       if(!both)tieLock=false;
@@ -941,4 +1632,6 @@ function drawHands(){
     if(!h.pinched){hx.beginPath();hx.arc(x,y,4,0,7);hx.fillStyle='#33313b';hx.fill()}
   });
 }
+window.__camStart=()=>{if(!running)btn.click()};
+if(window.__askHow)window.__askHow(); // offer hands or mouse once the camera code is ready
 </script>
