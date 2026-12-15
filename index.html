@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Net / Work</title>
+<title>Net / Work (hanging, camera)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@600;700&family=Nunito:wght@400;600;700;800&family=Gaegu:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
@@ -2028,7 +2028,7 @@ function drawPractice(W,Hh){
     hx.beginPath();hx.arc(X(PDOT),Y(PDOT),46,0,7);hx.fillStyle=on?'rgba(79,174,106,.18)':'rgba(255,255,255,0)';hx.fill();hx.setLineDash([9,7]);hx.strokeStyle='#4fae6a';hx.lineWidth=3.5;hx.stroke();hx.setLineDash([]);
     hx.beginPath();hx.arc(X(PDOT),Y(PDOT),10,0,7);hx.fillStyle='#8a6238';hx.fill();
     const t=(now%3000)/3000,from={x:.3,y:.86};
-    if(!practice.placed){let p,pin=false; // the hand keeps showing the move while you try itif(t<.35)p=mix(from,PDOT,ease(t/.35));else{p=PDOT;pin=t<.62}
+    if(!practice.placed){let p,pin=false;/* the hand keeps showing the move while you try it */if(t<.35)p=mix(from,PDOT,ease(t/.35));else{p=PDOT;pin=t<.62}
       if(t>.62){drawTag(X(PDOT),Y(PDOT),'Mom',.5)}ghostHand(p,t<.35?0:t<.45?(t-.35)/.1:pin?1:Math.max(0,1-(t-.62)/.08),1,W,Hh)} // moves in open, pinches on the dot, then opens to hang them
   }
   if(st.id==='tie'||st.id==='done'){ // a little piece of net: the knot you're weaving from, hanging from your network, and two circled neighbours
