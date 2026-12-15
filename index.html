@@ -34,6 +34,9 @@ header{display:grid;gap:6px}
 h1{position:relative}
 h1::after{content:attr(data-text);position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:1px var(--ink);transform:translate(-1.5px,0);pointer-events:none;white-space:nowrap}
 h1 .slash{color:var(--blue)}
+/* a running stitch under "Work": the handwork that's easy to miss */
+h1 .w{position:relative;display:inline-block}
+h1 .stitch{position:absolute;left:-2%;width:104%;bottom:-.2em;height:.2em;overflow:visible;pointer-events:none}
 .subtitle{font-family:var(--f-hand);font-size:26px;line-height:1.15;color:var(--blue);margin:0}
 h1{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,7vw,72px);line-height:.95;margin:0;color:var(--red);letter-spacing:-.01em;text-wrap:balance}
 h1 .dot{color:var(--blue)}
@@ -321,7 +324,7 @@ html{overflow-x:clip}
 
 <div class="wrap">
   <header>
-    <div class="titlerow"><h1 data-text="Net / Work" aria-label="Net / Work">Net <span class="slash">/</span> Work</h1>
+    <div class="titlerow"><h1 data-text="Net / Work" aria-label="Net / Work">Net <span class="slash">/</span> <span class="w">Work<svg class="stitch" viewBox="0 0 180 10" preserveAspectRatio="none" aria-hidden="true"><path d="M4,5 Q90,2 176,5" fill="none" stroke="#2a6fd6" stroke-width="4.5" stroke-dasharray="13 8" stroke-linecap="round"/></svg></span></h1>
     <svg class="deco" viewBox="0 0 56 52" aria-hidden="true">
       <path d="M29 44C17 36 9 29 9.5 20.5 10 14 15.5 10.5 20.5 11.5c3.6.7 6.4 3.6 7.6 7 1.6-4.4 5.2-7.6 9.8-7.4 5.6.3 9.2 5.6 8 11.6-1.4 7.2-8 13-16.9 21.3z" fill="#f6a9c0" transform="translate(1.6 1.4)"/>
       <path d="M28.5 43.2C16.8 35.4 8.2 28.6 8.6 20 9 13.4 14.4 9.6 19.6 10.6c3.8.8 6.6 4 7.9 7.6M27.8 18.6c1.4-4.6 5-8 9.8-7.9 6 .1 9.8 5.7 8.4 12-1.5 6.8-7.6 12.4-17 20.9" fill="none" stroke="#33313b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-heart)"/>
@@ -1045,7 +1048,7 @@ function askHow(){
   $('moods').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     if(cb)cb.hidden=false;$('openLede').hidden=true; // the intro belongs to the first screen only
     if(b.dataset.h==='mouse'){askStartMood();return}
-    $('mood').hidden=true;say('First, a little practice with your hands. Follow the steps on the net.');window.__camStart&&window.__camStart()}));
+    $('mood').hidden=true;say('First, a little practice with networking. Follow the steps on the net.');window.__camStart&&window.__camStart()}));
 }
 window.__askHow=()=>{if(wv&&wv.step==='mood'&&!people.length)askHow()};
 window.__afterPractice=()=>{if(wv&&wv.step==='how')askStartMood()};
@@ -1700,12 +1703,12 @@ const PK={x:.5,y:.49},PN=[{x:.31,y:.79},{x:.69,y:.79}],PDOT={x:.5,y:.66}; // the
 const NEAR=.11;
 const STEPS=[
   {id:'hands',say:'Hold up both hands so the camera can see them.',sub:'A dot follows each hand.',done:()=>practice.both&&performance.now()-practice.both>2000},
-  {id:'pinch',say:'Pinch your thumb and pointer together, both hands at the same time.',sub:'Watch your dot close into a pinched dot.',done:()=>H.length>=2&&H.every(h=>h.pinched)},
-  {id:'open',say:'Now open your fingers.',sub:'Your dot turns back into an open dot.',done:()=>practice.opened&&performance.now()-practice.opened>2000},
+  {id:'pinch',say:'Pinch your thumb and pointer together, both hands at the same time.',sub:'',done:()=>H.length>=2&&H.every(h=>h.pinched)},
+  {id:'open',say:'Now open your fingers.',sub:'',done:()=>practice.opened&&performance.now()-practice.opened>2000},
   {id:'place',say:'To hang someone in your net, pinch, then open on the green dot.',sub:'Use either hand.',done:()=>practice.placed},
   {id:'tie',say:'To weave, pinch the two circled knots, one with each hand.',sub:'Then bring your hands together until they touch.',done:()=>practice.ties>=1},
-  {id:'tie',say:'That\u0027s a cord! Now tie the next circled pair.',sub:'You\u0027ll tie one pair at a time.',done:()=>practice.ties>=2},
-  {id:'done',say:'You\u0027re ready to weave.',sub:'The ghost hands will show you the first few cords on your net, too.',done:()=>performance.now()-practice.at>2200},
+  {id:'tie',say:'That\u0027s a knot! Now work the next circled pair.',sub:'You\u0027ll tie one pair at a time.',done:()=>practice.ties>=2},
+  {id:'done',say:'You\u0027re ready to weave.',sub:'',done:()=>performance.now()-practice.at>4000},
 ];
 let practice=null; // {step, ties, placed, lock, hint, at}
 /* picking how you feel with a pinch: a dot follows your hand across the page; pinch, then open on a choice */
@@ -1864,18 +1867,134 @@ const ease=t=>t<0?0:t>1?1:t*t*(3-2*t),mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.
 function ghostDot(p,pinched,W,Hh,al=.55){const x=p.x*W,y=p.y*Hh;hx.save();hx.globalAlpha=al;
   hx.beginPath();hx.arc(x,y,pinched?12:22,0,7);hx.fillStyle=pinched?'#f2582f':'rgba(255,250,241,.8)';hx.fill();hx.setLineDash([6,5]);hx.strokeStyle='#33313b';hx.lineWidth=2.5;hx.stroke();hx.setLineDash([]);
   if(!pinched){hx.beginPath();hx.arc(x,y,4,0,7);hx.fillStyle='#33313b';hx.fill()}hx.restore()}
-function ghostTie(a,b,W,Hh,label){ // move onto both knots, pinch, bring the hands together, a cord appears
-  const t=(performance.now()%3600)/3600,m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},sa={x:a.x-.09,y:a.y+.14},sb={x:b.x+.09,y:b.y+.14};
-  const meetA={x:m.x-.02,y:m.y},meetB={x:m.x+.02,y:m.y};
-  let pa,pb,pin=false,cord=0;
-  if(t<.28){const k=ease(t/.28);pa=mix(sa,a,k);pb=mix(sb,b,k)}
-  else if(t<.38){pa=a;pb=b;pin=true}
-  else if(t<.72){const k=ease((t-.38)/.34);pa=mix(a,meetA,k);pb=mix(b,meetB,k);pin=true}
-  else if(t<.88){pa=meetA;pb=meetB;pin=true;cord=1}
-  else{pa=meetA;pb=meetB;cord=1-(t-.88)/.12}
+/* a drawn hand that shows the move: thumb and pointer open apart, then close until their tips meet (a pinch).
+   p is where the tips meet; side -1 is a left hand (wrist off to the lower left), 1 a right hand. pin goes 0 (open) to 1 (pinched). */
+/* the hand in the practice is your reference picture: its pointer and thumb are cut out and swing open and shut */
+const HAND_SRC='data:image/jpeg;base64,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';
+let REF_HAND=null;{const im=new Image();im.onload=()=>{try{REF_HAND=makeHand(im)}catch(e){}};im.src=HAND_SRC}
+/* turn the reference picture into pieces that can move: the hand, the pointer and the thumb (picture pixels, 360 x 360).
+   - The picture's checkerboard "transparency" is printed in, so it's removed by flooding in from the edges over the light squares.
+   - Each finger is cut up to the inner side of any line it shares with another finger, so no other finger's lines come with it,
+     and then those shared edges are redrawn as fresh lines in the picture's own brown, so each finger has a complete outline.
+   - The pointer's underside is redrawn as one smooth curve, so the lifted finger isn't lumpy where it sat on the middle finger.
+   - When the pointer lifts, the gap between it and the middle finger is filled with skin, like the web between two fingers.
+   - Fully pinched, the untouched picture is shown, so the pinch looks exactly like the reference. */
+const HAND_CUTS={
+  // the pointer: outside of its top line, round its tip, then along the inner side of its lower line
+  index:[[13,114],[19,100],[37,92],[57,85],[77,76],[97,66],[112,57],[127,51],[140,54],[149,61],[154,69],
+    [153,71],[145,71.5],[139,73],[133,76],[128,82],[124,83],[118,83],[111,86],[105,91],[100,99],[97,105],[93,110],[88,113],[83,116],[76,119],[70,121],[62,123],[52,124],[42,124],[35,122],
+    [28,128],[20,126],[15,121]],
+  // the pointer's own underside, as one smooth curve from its knuckle to its tip
+  indexSmooth:[[150,74.5],[140,77],[126,83],[113,90],[104,99],[98,108],[91,115],[82,120],[70,124],[56,127],[42,127],[32,125],[24,122],[19,117]],
+  // the centre of the middle finger's top line (and the pointer's lower line over the thumb), as drawn in the picture
+  indexLow:[[153,74],[145,74.5],[139,76],[134,79],[130,84],[125,86],[118,86],[112,89],[107,94],[103,101],[100,107],[96,112],[90,116],[84,119],[76,122],[70,124],[62,126],[52,127],[42,127],[34,126],[26,124],[20,120]],
+  // the thumb tip: inside its shared top line, the crease beside it and the middle finger's edge in front of it
+  thumb:[[28,140],[30,133],[36,130],[45,130],[52,130],[62,129],[70,127.5],[73,129.5],[80,133.5],[87,137.5],[80,145],[74,154],[69,162],[66,169],[67,176],[61,171],[55,166],[46,163],[36,160],[28,153],[26,146]],
+  thumbEdge:[[40,127],[52,127],[64,126],[74,127],[82,131],[86,137],[83,145],[78,153],[73,161],[68,171]],
+  wedge:[[68,119],[80,113],[92,107],[99,103],[97,109],[93,118],[89,127],[86,133],[80,133],[72,129],[68,127]],
+  pinch:[30,127],pivI:[149,72],pivT:[84,146],lineW:4.6};
+function handCurve(pts,n=8){ // a smooth curve through the points
+  const P=[pts[0],...pts,pts[pts.length-1]],out=[];
+  for(let i=1;i<P.length-2;i++)for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t,f=k=>.5*(2*P[i][k]+(-P[i-1][k]+P[i+1][k])*t+(2*P[i-1][k]-5*P[i][k]+4*P[i+1][k]-P[i+2][k])*t2+(-P[i-1][k]+3*P[i][k]-3*P[i+1][k]+P[i+2][k])*t3);out.push([f(0),f(1)])}
+  out.push(pts[pts.length-1]);return out}
+function makeHand(img){
+  const w=img.width,h=img.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.drawImage(img,0,0);
+  const id=g.getImageData(0,0,w,h),d=id.data,N=w*h,lum=i=>.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2],sat=i=>Math.max(d[i*4],d[i*4+1],d[i*4+2])-Math.min(d[i*4],d[i*4+1],d[i*4+2]);
+  // background: light, colourless pixels reachable from the edge
+  const bg=new Uint8Array(N),q=[],okBg=i=>lum(i)>200&&sat(i)<16,push=i=>{if(!bg[i]&&okBg(i)){bg[i]=1;q.push(i)}};
+  for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1)}
+  while(q.length){const p=q.pop(),x=p%w,y=(p/w)|0;if(x>0)push(p-1);if(x<w-1)push(p+1);if(y>0)push(p-w);if(y<h-1)push(p+w)}
+  // the picture's own line colour and the skin colour at the pointer's knuckle
+  let r=0,gg=0,b=0,n=0;for(let i=0;i<N;i++)if(!bg[i]&&lum(i)<115){r+=d[i*4];gg+=d[i*4+1];b+=d[i*4+2];n++}
+  const ink=`rgb(${r/n|0},${gg/n|0},${b/n|0})`,sk=(()=>{const i=(68*w+136)*4;return `rgb(${d[i]},${d[i+1]},${d[i+2]})`})();
+  const C=HAND_CUTS,low=handCurve(C.indexSmooth),top=C.index.slice(0,11);
+  const indexCut=[...top,[151,71.5],...low.map(([u,v])=>[u,u<35?v+2.6:v-2.4]),[15,121]];
+  const shape=(x,pts)=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath()};
+  const line=(x,pts)=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=ink;x.lineWidth=C.lineW;x.lineCap='round';x.lineJoin='round';x.stroke()};
+  const mask=(pts,grow=0)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');shape(x,pts);x.fillStyle='#000';x.fill();if(grow){x.lineWidth=grow*2;x.strokeStyle='#000';x.stroke()}
+    const a=x.getImageData(0,0,w,h).data,m=new Uint8Array(N);for(let i=0;i<N;i++)m[i]=a[i*4+3]>127?1:0;return m};
+  const iM=mask(indexCut),tM=mask(C.thumb),wM=mask(C.wedge),iHalo=mask(C.index,5),tHalo=mask(C.thumb,4);
+  const isLine=i=>lum(i)<190;
+  // a piece: the picture inside its cut, with its shared edges drawn fresh
+  const piece=(m,edge)=>{const L=new ImageData(w,h);for(let i=0;i<N;i++){if(bg[i]||!m[i])continue;const a=i*4;L.data[a]=d[a];L.data[a+1]=d[a+1];L.data[a+2]=d[a+2];L.data[a+3]=255}
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.putImageData(L,0,0);if(edge)line(x,edge);return c};
+  // the hand: everything except the two fingers, the line they share, and the faint edge pixels just outside them
+  const keep=i=>{if(bg[i]||iM[i]||tM[i]||wM[i])return false;const x=i%w,y=(i/w)|0;
+    if(iHalo[i]&&x<146&&!(y>72&&x>98))return false;                    // just outside the pointer's top and tip
+    if(tHalo[i]&&x<66&&y>128)return false;                              // just outside the thumb's tip
+    if(x>=33&&x<=71&&y>=120&&y<=131&&isLine(i))return false;            // the line between pointer and thumb
+    return true};
+  const base=piece(new Uint8Array(N).map((_,i)=>keep(i)?1:0));
+  const orig=piece(new Uint8Array(N).fill(1));
+  const idx=piece(iM,low),th=piece(tM,handCurve(C.thumbEdge)),wedge=piece(wM.map((v,i)=>v&&!iM[i]&&!tM[i]?1:0));
+  const patch=piece(iM.map((v,i)=>v&&(i%w)>=136?1:0)); // the pointer's root, left in place so its top never opens a notch
+  return{w,h,base,idx,th,patch,wedge,orig,ink,skin:sk,pinch:C.pinch,pivI:C.pivI,pivT:C.pivT,low:C.indexLow,smooth:low,lineW:C.lineW};
+}
+/* draw it with the pinch point at (x,y). k: 1 pinched (the picture as drawn), 0 open. side 1: as drawn (a right hand, reaching left); -1: mirrored */
+function drawRefHand(g,H,x,y,size,side,k){
+  const s=size/H.w,open=1-Math.max(0,Math.min(1,k)),aI=.34*open,aT=-.3*open;
+  const rotAbout=(c,[px,py],a)=>{g.save();g.translate(px,py);g.rotate(a);g.translate(-px,-py);g.drawImage(c,0,0);g.restore()};
+  g.save();g.translate(x,y);g.scale(s*side,s);g.translate(-H.pinch[0],-H.pinch[1]);
+  rotAbout(H.th,H.pivT,aT);          // the thumb drops, tucked behind the curled fingers
+  g.drawImage(H.base,0,0);
+  if(open<1){g.save();g.globalAlpha=1-Math.min(1,open*2.5);g.drawImage(H.wedge,0,0);g.restore()}
+  if(open>0){
+    // the web between the lifted pointer and the middle finger: skin from the middle finger's top up to the pointer's underside,
+    // as far as the middle finger's front, closed there with a soft curve
+    const [px,py]=H.pivI,c=Math.cos(aI),sn=Math.sin(aI),rot=([u,v])=>[px+(u-px)*c-(v-py)*sn,py+(u-px)*sn+(v-py)*c];
+    const S=H.low.filter(p=>p[0]>=99).map(([u,v])=>[u,v-2.4]),R=H.smooth.filter(p=>p[0]>=99).map(rot).reverse();
+    g.beginPath();[...S,...R].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=H.skin;g.fill();
+    const a=S[S.length-1],bb=R[0];g.beginPath();g.moveTo(a[0],a[1]+2.4);g.quadraticCurveTo(Math.min(a[0],bb[0])-5,(a[1]+bb[1])/2,bb[0],bb[1]);g.strokeStyle=H.ink;g.lineWidth=H.lineW*.85;g.lineCap='round';g.stroke();
+    g.drawImage(H.patch,0,0)}
+  rotAbout(H.idx,H.pivI,aI);         // the pointer lifts at its knuckle
+  if(open<.18){g.globalAlpha=1-open/.18;g.drawImage(H.orig,0,0);g.globalAlpha=1}
+  g.restore();
+}
+
+function ghostHand(p,pin,side,W,Hh,al=.95){
+  if(REF_HAND){const x=p.x*W,y=p.y*Hh,k=Math.max(0,Math.min(1,pin));hx.save();hx.globalAlpha=al;drawRefHand(hx,REF_HAND,x,y,Hh*.3,side,k);hx.restore();
+    if(k>.85){hx.save();hx.globalAlpha=al;hx.beginPath();hx.arc(x,y,10,0,7);hx.fillStyle='#f2582f';hx.fill();hx.strokeStyle='#33313b';hx.lineWidth=2.5;hx.stroke();hx.restore()}
+    else ghostDot(p,false,W,Hh,al); // the open dot, as everywhere else
+    return}
+  ghostHandDrawn(p,pin,side,W,Hh,al)}
+function ghostHandDrawn(p,pin,side,W,Hh,al=.95){
+  // a side view, like a hand reaching in to pick something up: the fingers point toward the pinch, the wrist trails off behind.
+  // side 1: a right hand, reaching left; side -1: a left hand, reaching right. pin: 0 open, 1 pinched.
+  const S=Hh*.15,k=Math.max(0,Math.min(1,pin)),ang=.42*side,ca=Math.cos(ang),sa=Math.sin(ang);
+  const P=(u,v)=>{const x=u*side,y=v;return{x:p.x*W+(x*ca-y*sa)*S,y:p.y*Hh+(x*sa+y*ca)*S}},L=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+  const line='#9b6a43',skin='#fde9d6',shade='#f3d3b9',hi='rgba(255,255,255,.55)';
+  const finger=(pts,w,fill)=>{const d=()=>{hx.beginPath();hx.moveTo(pts[0].x,pts[0].y);hx.quadraticCurveTo(pts[1].x,pts[1].y,pts[2].x,pts[2].y)};
+    d();hx.strokeStyle=line;hx.lineWidth=w*S+5;hx.stroke();d();hx.strokeStyle=fill||skin;hx.lineWidth=w*S;hx.stroke()};
+  const blob=(pts,fill)=>{hx.beginPath();hx.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length;i+=2)hx.quadraticCurveTo(pts[i].x,pts[i].y,pts[i+1].x,pts[i+1].y);hx.closePath();hx.fillStyle=fill;hx.fill();hx.strokeStyle=line;hx.lineWidth=4;hx.stroke()};
+  hx.save();hx.globalAlpha=al;hx.lineCap='round';hx.lineJoin='round';
+  // thumb, tucked underneath
+  const tT=L(P(.04,.52),P(.02,.08),k);finger([P(.7,.52),L(P(.36,.7),P(.32,.38),k),tT],.21);
+  // the back of the hand and the wrist
+  blob([P(.34,-.14),P(.7,-.38),P(1.12,-.14),P(1.4,-.02),P(1.62,.12),P(1.82,.4),P(1.6,.72),P(1.3,.84),P(1.0,.7),P(.7,.62),P(.46,.46),P(.24,.3),P(.34,-.14)],skin);
+  hx.beginPath();const s0=P(.86,-.14),s1=P(1.2,-.04),s2=P(1.5,.22);hx.moveTo(s0.x,s0.y);hx.quadraticCurveTo(s1.x,s1.y,s2.x,s2.y);hx.strokeStyle=shade;hx.lineWidth=S*.12;hx.stroke(); // soft shading along the back
+  // three fingers curled under, knuckles showing
+  for(const [u,v,du,dv] of [[.64,.1,-.22,.32],[.8,.22,-.2,.32],[.95,.36,-.16,.28]])finger([P(u,v),P(u-.02,v+.24),P(u+du,v+dv)],.2,skin);
+  // the pointer, on top, reaching to the pinch
+  const tI=L(P(.06,-.5),P(.02,-.06),k);finger([P(.6,-.04),L(P(.3,-.34),P(.28,-.14),k),tI],.2);
+  hx.beginPath();const h0=P(.5,-.1),h1=L(P(.32,-.32),P(.3,-.18),k);hx.moveTo(h0.x,h0.y);hx.lineTo(h1.x,h1.y);hx.strokeStyle=hi;hx.lineWidth=S*.05;hx.stroke(); // a little highlight
+  // where the tips meet: a dashed ring while open, the red pinched dot once they touch
+  const m=L(tI,tT,.5);hx.beginPath();
+  if(k>.85){hx.arc(m.x,m.y,11,0,7);hx.fillStyle='#f2582f';hx.fill();hx.strokeStyle='#33313b';hx.lineWidth=2.5;hx.stroke()}
+  else{hx.arc(m.x,m.y,9,0,7);hx.strokeStyle='rgba(51,49,59,.5)';hx.lineWidth=2.5;hx.setLineDash([4,4]);hx.stroke();hx.setLineDash([])}
+  hx.restore();
+}
+function ghostTie(a,b,W,Hh,dotsOnly){ // two hands reach both knots, pinch, come together, and a cord appears
+  const t=(performance.now()%3600)/3600,m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},sa={x:a.x+(a.x<=b.x?-.09:.09),y:a.y+.14},sb={x:b.x+(a.x<=b.x?.09:-.09),y:b.y+.14}; // each hand comes in from its own side
+  const la=a.x<=b.x,meetA={x:m.x+(la?-.02:.02),y:m.y},meetB={x:m.x+(la?.02:-.02),y:m.y}; // each hand stays on its own side, so they meet without crossing
+  let pa,pb,pin=false,cord=0,pk=0;
+  if(t<.26){const k=ease(t/.26);pa=mix(sa,a,k);pb=mix(sb,b,k)}
+  else if(t<.4){pa=a;pb=b;pk=ease((t-.26)/.14);pin=pk>.85} // pinch, slowly enough to see the fingers close
+  else if(t<.72){const k=ease((t-.4)/.32);pa=mix(a,meetA,k);pb=mix(b,meetB,k);pin=true;pk=1}
+  else if(t<.88){pa=meetA;pb=meetB;pin=true;cord=1;pk=1}
+  else{pa=meetA;pb=meetB;cord=1-(t-.88)/.12;pk=1-ease((t-.88)/.12)}
   if(pin&&!cord){hx.save();hx.globalAlpha=.5;hx.beginPath();hx.moveTo(pa.x*W,pa.y*Hh);hx.lineTo(pb.x*W,pb.y*Hh);hx.setLineDash([10,8]);hx.strokeStyle=t>.62?'#4fae6a':'#2a6fd6';hx.lineWidth=5;hx.stroke();hx.restore()}
   if(cord>0){hx.save();hx.globalAlpha=.6*cord;hx.beginPath();hx.moveTo(a.x*W,a.y*Hh);hx.quadraticCurveTo(m.x*W,m.y*Hh+16,b.x*W,b.y*Hh);hx.strokeStyle='#4fae6a';hx.lineWidth=7;hx.stroke();hx.restore()}
-  ghostDot(pa,pin,W,Hh);ghostDot(pb,pin,W,Hh);
+  if(dotsOnly){ghostDot(pa,pk>.85,W,Hh);ghostDot(pb,pk>.85,W,Hh)}else{ghostHand(pa,pk,la?-1:1,W,Hh);ghostHand(pb,pk,la?1:-1,W,Hh)}
 
 }
 function drawPractice(W,Hh){
@@ -1897,9 +2016,9 @@ function drawPractice(W,Hh){
       hx.font='32px Gaegu, cursive';hx.fillStyle='#33313b';hx.fillText(t,x,yy+86)});
   }
   if(st.id==='pinch'||st.id==='open'){ // learn the two dots: open and pinched
-    const t=(now%2000)/2000,pin=st.id==='pinch'?t>.3&&t<.75:t<.45;
-    const showGhost=st.id==='pinch'?!anyPinch:anyPinch;
-    if(showGhost){ghostDot({x:.32,y:.56},pin,W,Hh);ghostDot({x:.68,y:.56},pin,W,Hh)}
+    const t=(now%2400)/2400,close=t<.2?0:t<.4?ease((t-.2)/.2):t<.7?1:t<.9?1-ease((t-.7)/.2):0,pk=st.id==='pinch'?close:1-close;
+    const showGhost=true; // the hands stay on screen while you try it
+    if(showGhost){ghostHand({x:.36,y:.5},pk,-1,W,Hh);ghostHand({x:.64,y:.5},pk,1,W,Hh)}
     // a word under each of your own dots, saying what it is right now
     H.forEach(h=>{hx.font='bold 32px Gaegu, cursive';hx.lineWidth=6;hx.strokeStyle='rgba(255,250,241,.95)';const w=h.pinched?'pinched':'open';
       hx.strokeText(w,X(h.pos),Y(h.pos)+56);hx.fillStyle=h.pinched?'#d63c34':'#2a6fd6';hx.fillText(w,X(h.pos),Y(h.pos)+56)});
@@ -1909,8 +2028,8 @@ function drawPractice(W,Hh){
     hx.beginPath();hx.arc(X(PDOT),Y(PDOT),46,0,7);hx.fillStyle=on?'rgba(79,174,106,.18)':'rgba(255,255,255,0)';hx.fill();hx.setLineDash([9,7]);hx.strokeStyle='#4fae6a';hx.lineWidth=3.5;hx.stroke();hx.setLineDash([]);
     hx.beginPath();hx.arc(X(PDOT),Y(PDOT),10,0,7);hx.fillStyle='#8a6238';hx.fill();
     const t=(now%3000)/3000,from={x:.3,y:.86};
-    if(!practice.placed&&!anyPinch){let p,pin=false;if(t<.35)p=mix(from,PDOT,ease(t/.35));else{p=PDOT;pin=t<.62}
-      if(t>.62){drawTag(X(PDOT),Y(PDOT),'Mom',.5)}ghostDot(p,pin,W,Hh)}
+    if(!practice.placed){let p,pin=false; // the hand keeps showing the move while you try itif(t<.35)p=mix(from,PDOT,ease(t/.35));else{p=PDOT;pin=t<.62}
+      if(t>.62){drawTag(X(PDOT),Y(PDOT),'Mom',.5)}ghostHand(p,t<.35?0:t<.45?(t-.35)/.1:pin?1:Math.max(0,1-(t-.62)/.08),1,W,Hh)} // moves in open, pinches on the dot, then opens to hang them
   }
   if(st.id==='tie'||st.id==='done'){ // a little piece of net: the knot you're weaving from, hanging from your network, and two circled neighbours
     const bar=Hh*.41;hx.lineCap='round';
@@ -1923,7 +2042,7 @@ function drawPractice(W,Hh){
     for(const k of [PK,...PN]){hx.beginPath();hx.arc(X(k),Y(k),13,0,7);hx.fillStyle='#c99b62';hx.fill();hx.strokeStyle='#33313b';hx.lineWidth=2.5;hx.stroke()}
     if(pr)for(const k of pr){const on=H.some(h=>Math.hypot(h.pos.x-k.x,h.pos.y-k.y)<NEAR);
       hx.beginPath();hx.arc(X(k),Y(k),44,0,7);hx.fillStyle=on?'rgba(79,174,106,.2)':'rgba(255,255,255,0)';hx.fill();hx.setLineDash([9,7]);hx.strokeStyle='#4fae6a';hx.lineWidth=3.5;hx.stroke();hx.setLineDash([])}
-    if(pr&&!(H.length>=2&&H.some(h=>h.pinched)))ghostTie(pr[0],pr[1],W,Hh,true);
+    if(pr)ghostTie(pr[0],pr[1],W,Hh,false); // the hands keep showing the move while you try it
   }
 }
 function drawTag(x,y,name,al){hx.save();hx.globalAlpha=al;hx.font='30px Gaegu, cursive';hx.textAlign='center';const tw=hx.measureText(name).width+24;
@@ -1931,7 +2050,7 @@ function drawTag(x,y,name,al){hx.save();hx.globalAlpha=al;hx.font='30px Gaegu, c
   hx.beginPath();hx.roundRect?hx.roundRect(x-tw/2,y+26,tw,40,14):hx.rect(x-tw/2,y+26,tw,40);hx.fillStyle='#2a6fd6';hx.fill();hx.stroke();hx.fillStyle='#fff';hx.fillText(name,x,y+56);hx.restore()}
 /* the example person's hands, while it weaves itself in */
 let demoHands=null;
-function paintDemoHands(){if(!demoHands)return;const W=hand.width,Hh=hand.height;ghostDot(demoHands.a,demoHands.pin,W,Hh,.8);ghostDot(demoHands.b,demoHands.pin,W,Hh,.8)}
+function paintDemoHands(){if(!demoHands)return;const W=hand.width,Hh=hand.height;ghostDot(demoHands.a,demoHands.pin,W,Hh,.85);ghostDot(demoHands.b,demoHands.pin,W,Hh,.85)} // the example uses the guiding dots; drawn hands are only in the practice
 window.__paintDemoHands=(a,b,pin)=>{demoHands=a?{a,b,pin}:null;if(!running){hx.clearRect(0,0,hand.width,hand.height);paintDemoHands()}};
 function drawHands(){
   const W=hand.width,Hh=hand.height;hx.clearRect(0,0,W,Hh);if(demoHands){paintDemoHands();return}
@@ -1939,7 +2058,7 @@ function drawHands(){
   const m=practice?'practice':mode();
   if(practice)drawPractice(W,Hh);
   else if(m==='weave'&&!(H.length>=2&&H[0].pinched&&H[1].pinched)){ // the first few cords on the real net: ghost hands show the move between the two circled knots
-    const g=window.__ghost&&window.__ghost();if(g&&g.tied<3)ghostTie(g.a,g.b,W,Hh,true)}
+    const g=window.__ghost&&window.__ghost();if(g&&g.tied<3)ghostTie(g.a,g.b,W,Hh,true)} // on the real net: just the guiding dots, no hands
   if((m==='weave'||m==='practice')&&H.length>=2&&H[0].pinched&&H[1].pinched){ // the cord stretched between your hands
     const a=H[0].pos,b=H[1].pos,close=Math.hypot(a.x-b.x,a.y-b.y)<TOUCH*1.8;
     hx.beginPath();hx.moveTo(a.x*W,a.y*Hh);hx.lineTo(b.x*W,b.y*Hh);hx.setLineDash([10,8]);hx.strokeStyle=close?'#4fae6a':'rgba(42,111,214,.6)';hx.lineWidth=5;hx.stroke();hx.setLineDash([]);
